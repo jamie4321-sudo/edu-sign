@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스낵앤가든사업팀 직무 소개 | 링키지랩</title>
+<meta name="description" content="서로 다른 강점, 우리가 만드는 더 좋은 일터. 링키지랩 스낵앤가든사업팀의 스낵큐레이션, 가든관리, 총무지원 직무를 소개합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="링키지랩 스낵앤가든사업팀 직무 소개">
+<meta property="og:description" content="연결의 시작. 서로 다른 강점, 우리가 만드는 더 좋은 일터.">
+<meta property="og:url" content="https://linkagelab-edu.pages.dev/jobs/">
+<meta property="og:image" content="https://linkagelab-edu.pages.dev/jobs/og.png?v=1">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#141414; --ink-2:#3F4550; --ink-3:#5F6672;
+  --line:#E6E8EC; --soft:#F6F7F9; --bg:#FFFFFF;
+  --maxw:1180px; --r:24px;
+  /* 직무 포인트 컬러 (글자색은 흰 배경 대비 4.5:1 이상) */
+  --snack:#B45309; --snack-fill:#FFB020; --snack-tint:#FFF6E3;
+  --garden:#15803D; --garden-fill:#3FB26B; --garden-tint:#EDF8F0;
+  --office:#1D4ED8; --office-fill:#4C82F7; --office-tint:#EEF3FF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:18px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:100;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #141414;outline-offset:3px;border-radius:8px}
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 상단 내비 */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+/* 공식 로고 자리: logo-slot 안에 <img src="img/logo.svg" alt="링키지랩"> 로 교체 */
+.logo-slot{display:inline-flex}
+.brand em{font-style:normal;color:var(--ink-3);font-weight:600;font-size:14px;letter-spacing:0}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink-2)}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a[aria-current="true"]{background:var(--ink);color:#fff}
+.nav .dot{width:9px;height:9px;border-radius:50%}
+@media (max-width:860px){
+  .top .wrap{height:auto;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
+  .nav{margin-left:0;width:100%;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:15px;padding:8px 12px;white-space:nowrap}
+  html{scroll-padding-top:116px}
+}
+
+/* SECTION 01 메인 */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{font-weight:800;letter-spacing:.16em;font-size:15px;color:var(--ink-3)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.22;letter-spacing:-.035em;font-weight:800;margin:18px 0 26px}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:34em}
+.hero .lead + .lead{margin-top:12px}
+.hero-art{position:relative}
+.hero-art img{width:100%;max-width:460px;margin-left:auto}
+.jobcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.jobcard{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 0 24px;border-radius:var(--r);text-decoration:none;overflow:hidden;border:1px solid transparent;transition:transform .2s ease,border-color .2s ease}
+.jobcard .thumb{aspect-ratio:16/9;overflow:hidden;margin-bottom:18px}
+.jobcard .thumb img{width:100%;height:100%;object-fit:cover}
+.jobcard .en,.jobcard .ko,.jobcard .go,.jobcard .cap{padding:0 26px}
+.jobcard .cap{font-size:16px;color:var(--ink-2);font-weight:500}
+.jobcard:hover{transform:translateY(-3px);border-color:currentColor}
+.jobcard .en{font-size:14px;font-weight:800;letter-spacing:.12em}
+.jobcard .ko{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.jobcard .go{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+.c-snack{color:var(--snack);background:var(--snack-tint)}
+.c-garden{color:var(--garden);background:var(--garden-tint)}
+.c-office{color:var(--office);background:var(--office-tint)}
+@media (prefers-reduced-motion:reduce){.jobcard{transition:none}.jobcard:hover{transform:none}}
+@media (max-width:900px){
+  .hero{padding:40px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-art{order:-1}
+  .hero-art img{max-width:300px;margin:0 auto}
+  .jobcards{grid-template-columns:1fr;margin-top:40px}
+}
+
+/* 직무 섹션 */
+.job{padding:104px 0;border-top:1px solid var(--line)}
+.job-head{margin-bottom:36px}
+.job .eyebrow{display:inline-flex;align-items:center;gap:10px}
+.job .eyebrow .dot{width:10px;height:10px;border-radius:50%}
+.job h2{font-size:clamp(30px,4.2vw,50px);line-height:1.25;letter-spacing:-.035em;font-weight:800;margin-top:14px}
+.scene{margin:0 0 16px}
+.scene img{width:100%;aspect-ratio:4/1;object-fit:cover;border-radius:var(--r);background:var(--soft)}
+.scene figcaption{display:flex;align-items:baseline;gap:12px;margin-top:14px;padding-left:4px}
+.scene figcaption b{font-weight:800;letter-spacing:.14em;font-size:15px}
+.scene figcaption span{font-weight:700;font-size:18px;color:var(--ink)}
+@media (max-width:900px){
+  .scene .strip{overflow-x:auto;border-radius:var(--r);scrollbar-width:thin}
+  .scene .strip img{width:auto;max-width:none;height:220px;aspect-ratio:auto;border-radius:0}
+  .scene figcaption{flex-wrap:wrap}
+  .scene figcaption::after{content:"옆으로 밀어서 그림 전체 보기";width:100%;font-size:14px;color:var(--ink-3)}
+}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:72px}
+.photo{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.photo:first-child{grid-row:span 1}
+.photo img{width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;border:2px dashed currentColor;border-radius:var(--r);opacity:.85}
+.ph .ico{width:34px;height:34px}
+.ph strong{font-size:17px;color:var(--ink)}
+.ph span{font-size:14px;color:var(--ink-3)}
+.sub{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.025em;margin-bottom:22px}
+.want{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:72px;padding:0;list-style:none}
+.want li{background:var(--soft);border-radius:var(--r);padding:28px}
+.want .n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-weight:800;font-size:16px;margin-bottom:18px}
+.want h4{margin:0 0 10px;font-size:20px;line-height:1.45;letter-spacing:-.02em}
+.want p{color:var(--ink-2);font-size:17px}
+.place{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:72px;padding:0;list-style:none}
+.place li{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+.place .ib{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px}
+.place .ib .ico{width:26px;height:26px}
+.place h4{margin:2px 0 6px;font-size:20px;letter-spacing:-.02em}
+.place p{color:var(--ink-2);font-size:17px}
+.kw{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0;margin:0;list-style:none}
+.kw li{display:flex;flex-direction:column;gap:2px;padding:12px 18px;border-radius:16px}
+.kw li b{font-size:17px;font-weight:800}
+.kw li span{font-size:14px;font-weight:500;color:var(--ink-2)}
+.job .intro{margin-top:16px;font-size:clamp(18px,1.6vw,20px);color:var(--ink-2);max-width:40em}
+.job .intro strong{color:var(--ink)}
+@media (max-width:900px){
+  .job{padding:72px 0}
+  .job-head{margin-bottom:24px}
+  .photos{grid-template-columns:1fr 1fr;margin-bottom:52px}
+  .photos .photo:first-child{grid-column:1 / -1;aspect-ratio:16/9}
+  .want{grid-template-columns:1fr;margin-bottom:52px}
+  .place{grid-template-columns:1fr}
+}
+
+/* 직무별 색 적용 */
+.t-snack .scene b{color:var(--snack)} .t-garden .scene b{color:var(--garden)} .t-office .scene b{color:var(--office)}
+.t-snack .accent{color:var(--snack)} .t-snack .dot{background:var(--snack-fill)}
+.t-snack .n,.t-snack .ib,.t-snack .kw li{background:var(--snack-tint);color:var(--snack)}
+.t-snack .ph{color:var(--snack)} .t-snack .photo{background:var(--snack-tint)}
+.t-garden .accent{color:var(--garden)} .t-garden .dot{background:var(--garden-fill)}
+.t-garden .n,.t-garden .ib,.t-garden .kw li{background:var(--garden-tint);color:var(--garden)}
+.t-garden .ph{color:var(--garden)} .t-garden .photo{background:var(--garden-tint)}
+.t-office .accent{color:var(--office)} .t-office .dot{background:var(--office-fill)}
+.t-office .n,.t-office .ib,.t-office .kw li{background:var(--office-tint);color:var(--office)}
+.t-office .ph{color:var(--office)} .t-office .photo{background:var(--office-tint)}
+
+/* SECTION 05 문화 */
+.culture{padding:104px 0;background:var(--soft)}
+.culture h2{font-size:clamp(30px,4.2vw,50px);line-height:1.25;letter-spacing:-.035em;font-weight:800;margin:14px 0 44px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0;list-style:none}
+.cgrid li{background:#fff;border-radius:var(--r);padding:30px 26px}
+.cgrid .ib{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:var(--ink);color:#fff;margin-bottom:22px}
+.cgrid .ib .ico{width:26px;height:26px}
+.cgrid h3{font-size:21px;letter-spacing:-.02em;margin-bottom:10px;line-height:1.4}
+.cgrid p{color:var(--ink-2);font-size:17px}
+@media (max-width:1000px){.cgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.photos{grid-template-columns:1fr}.photos .photo{aspect-ratio:16/9}.culture{padding:72px 0}.cgrid{grid-template-columns:1fr}}
+
+/* SECTION 06 마무리 */
+.closing{padding:120px 0 64px;text-align:center}
+.closing img{width:260px;margin:0 auto 48px}
+.closing p.big{font-size:clamp(32px,5.6vw,72px);line-height:1.28;letter-spacing:-.04em;font-weight:800}
+.closing p.big span{display:block}
+.closing .sign{margin-top:64px;font-weight:800;letter-spacing:.2em;font-size:16px;line-height:1.9;color:var(--ink-2)}
+.foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+@media (max-width:600px){.closing{padding:80px 0 48px}.closing img{width:200px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- 아이콘 (Lucide 라인 아이콘) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-popcorn" viewBox="0 0 24 24"><path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4"/><path d="M10 22 9 8"/><path d="m14 22 1-14"/><path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><path d="M3.29 7 12 12l8.71-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="스낵앤가든사업팀 직무 소개 처음으로">
+      <span class="logo-slot"><!-- 링키지랩 공식 로고 삽입 자리 --></span>
+      SNACK &amp; GARDEN <em>링키지랩</em>
+    </a>
+    <nav class="nav" aria-label="직무 바로가기" id="nav"></nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- SECTION 01 메인 -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow" lang="en">SNACK &amp; GARDEN</p>
+          <h1 id="hero-title">서로 다른 강점,<br>우리가 만드는<br>더 좋은 일터.</h1>
+          <p class="lead">기분 좋은 쉬는 시간부터 초록빛 일터, 편리한 사무실까지.</p>
+          <p class="lead">링키지랩 스낵앤가든사업팀은 카카오 여러 회사의 하루하루를 돌보며, 각자 맡은 분야의 전문가로 성장하는 곳입니다.</p>
+        </div>
+        <div class="hero-art">
+          <img src="chars/wave.png" width="900" height="810" alt="링키지랩 캐릭터 두두와 페피가 손을 흔들며 인사하는 모습">
+        </div>
+      </div>
+      <div class="jobcards" id="jobcards"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 02~04 직무 (아래 JOBS 데이터로 그려짐) -->
+  <div id="jobs"></div>
+
+  <!-- SECTION 05 일하는 문화 -->
+  <section class="culture" id="culture" aria-labelledby="culture-title">
+    <div class="wrap">
+      <p class="eyebrow" lang="en">OUR CULTURE</p>
+      <h2 id="culture-title">스낵앤가든사업팀의<br>일하는 문화</h2>
+      <ul class="cgrid" id="cgrid"></ul>
+    </div>
+  </section>
+
+  <!-- SECTION 06 마무리 -->
+  <section class="closing" aria-label="마무리">
+    <div class="wrap">
+      <img src="chars/hero.png" width="471" height="428" alt="링키지랩 캐릭터 두두와 페피" loading="lazy">
+      <p class="big"><span>누군가의 일상을 더 좋게 만드는 일.</span><span>그것이 우리의 전문성입니다.</span></p>
+      <p class="sign" lang="en">LINKAGE LAB<br>SNACK &amp; GARDEN</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>링키지랩 스낵앤가든사업팀</span>
+    <span>캐릭터 &copy; Linkage Lab Inc.</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   여기만 고치면 됩니다.
+   사진 넣는 법: jobs/img/ 폴더에 사진을 넣고 photos 의 src 에 파일 이름을 적어 주세요.
+   예) src: 'img/snack-1.jpg'   (비워 두면 사진 자리 표시가 보여요)
+   ========================================================= */
+const JOBS = [
+  {
+    id: 'snack', theme: 't-snack', card: 'c-snack', icon: 'i-popcorn',
+    en: 'SNACK CURATION', ko: '스낵큐레이션', josa: '은',
+    scene: { src: 'img/scene-snack.jpg', w: 1800, h: 446, tag: 'SNACK', cap: '활기찬 스낵 진열 전문가', alt: '두두가 과자를 진열대에 채우고, 페피가 음료 냉장고 앞에서 점검표를 확인하는 그림' },
+    title: '기분 좋은 하루를 만드는 스낵 전문가',
+    intro: '회사 안 간식 공간에서 과자와 음료를 확인하고, 채우고, 보기 좋게 정리하는 일이에요.',
+    photos: [
+      { src: '', label: '간식 채우기', note: '진열대를 정리하는 모습' },
+      { src: '', label: '상품 확인', note: '유통기한과 개수 확인' },
+      { src: '', label: '재고 정리', note: '창고에 남은 상품 정리' }
+    ],
+    want: [
+      ['꼼꼼하게 확인하는 습관이 있어요.', '상품의 유통기한, 놓인 모양, 개수를 확인해요. 정해진 일하는 방법을 잘 지켜요.'],
+      ['책임감을 가지고 일해요.', '내가 맡은 공간을 깨끗하고 넉넉하게 채워요. 문제가 보이면 동료에게 바로 알려요.'],
+      ['이용하는 사람을 생각해요.', '카카오 크루들이 언제든 편하게 이용할 수 있도록 하나하나 살펴요.']
+    ],
+    place: [
+      ['i-smile', '카카오 크루들의 즐거운 하루', '간식과 음료를 관리해서 기분 좋은 쉬는 시간을 만들어요.'],
+      ['i-package', '스낵 운영을 배우는 곳', '상품 확인, 채우기, 재고 정리, 냉장고와 기계 관리까지 배워요.'],
+      ['i-sparkles', '새로운 아이디어와 경험', '계절에 맞게 상품을 꾸미고, 여러 가지 스낵 이벤트에 함께해요.'],
+      ['i-target', '내가 잘하는 일에 맞춰요', '각자 잘하는 점과 익숙한 정도에 맞춰 새로운 일에 도전해요.']
+    ],
+    keywords: [
+      ['상품 확인', '들어온 상품의 상태와 개수 보기'],
+      ['상품 진열', '상품을 보기 좋게 채우기'],
+      ['재고 관리', '남은 상품 수를 확인하고 정리하기'],
+      ['기계 관리', '냉장고, 커피머신 등 살피기'],
+      ['스낵 이벤트', '특별한 날 간식 행사 준비하기']
+    ]
+  },
+  {
+    id: 'garden', theme: 't-garden', card: 'c-garden', icon: 'i-sprout',
+    en: 'GARDEN CARE', ko: '가든관리', josa: '는',
+    scene: { src: 'img/scene-garden.jpg', w: 1800, h: 445, tag: 'GARDEN', cap: '전문적인 가드너', alt: '두두가 가위로 화분 식물을 다듬고, 페피가 물뿌리개로 식물에 물을 주는 그림' },
+    title: '초록빛 일터를 만드는 전문 가드너',
+    intro: '회사 안과 밖에 있는 식물에 물을 주고, 다듬고, 건강하게 자라도록 돌보는 일이에요.',
+    photos: [
+      { src: '', label: '물 주기', note: '실내 식물에 물 주는 모습' },
+      { src: '', label: '가지 다듬기', note: '가지를 자르고 정리하는 모습' },
+      { src: '', label: '텃밭 가꾸기', note: '어린이집 텃밭 관리' }
+    ],
+    want: [
+      ['작은 변화도 놓치지 않아요.', '식물의 잎과 흙을 살펴봐요. 평소와 다른 모습이 보이면 동료에게 알려요.'],
+      ['꾸준하게, 책임감 있게 일해요.', '식물이 건강하게 자라도록 정해진 방법과 일정을 잘 지켜요.'],
+      ['안전을 가장 먼저 생각해요.', '가위, 삽 같은 도구를 바르게 쓰고 안전 규칙을 지켜요.']
+    ],
+    place: [
+      ['i-leaf', '카카오의 일터를 초록빛으로', '회사 안과 밖의 식물을 돌봐서 깨끗하고 예쁜 공간을 만들어요.'],
+      ['i-scissors', '기술을 갖춘 가드너로', '물 주기, 가지 다듬기, 식물 심기, 벌레와 병 막기를 하나씩 배워요.'],
+      ['i-sun', '계절마다 새로운 경험', '계절에 맞는 식물 관리와 어린이집 텃밭 가꾸기 등 여러 일을 해 봐요.'],
+      ['i-flower', '눈으로 보는 성장과 보람', '새잎이 나고 꽃이 피는 모습을 보며 내 일이 얼마나 소중한지 느껴요.']
+    ],
+    keywords: [
+      ['식물 관리', '회사 안과 밖의 식물 돌보기'],
+      ['물 주기', '식물에 맞게 물 주기'],
+      ['식물 심기', '새 식물을 화분과 화단에 심기'],
+      ['가지 다듬기', '자란 가지와 마른 잎 자르기'],
+      ['벌레와 병 막기', '식물이 아프지 않게 살피기'],
+      ['텃밭 가꾸기', '어린이집 텃밭 돌보기']
+    ]
+  },
+  {
+    id: 'office', theme: 't-office', card: 'c-office', icon: 'i-briefcase',
+    en: 'GENERAL AFFAIRS', ko: '총무지원', josa: '은',
+    scene: { src: 'img/scene-office.jpg', w: 1800, h: 352, tag: 'OFFICE', cap: '스마트한 총무 전문가', alt: '두두가 노트북과 모니터를 설치하고, 페피가 태블릿으로 회사 물건을 확인하는 그림' },
+    title: '회사의 하루를 움직이는 총무 전문가',
+    intro: '컴퓨터를 설치하고, 회사 물건과 우편물을 관리해서 모두가 편하게 일하도록 돕는 일이에요.',
+    photos: [
+      { src: '', label: '컴퓨터 설치', note: '모니터와 PC 설치' },
+      { src: '', label: '회사 물건 관리', note: '물건 번호표와 목록 확인' },
+      { src: '', label: '우편물 관리', note: '우편물 나누기와 전달' }
+    ],
+    want: [
+      ['정확하고 꼼꼼하게 일해요.', '컴퓨터, 사무용품, 우편물을 정해진 순서에 따라 관리해요.'],
+      ['먼저 말하고 함께 나눠요.', '부탁받은 일을 정확하게 이해하고, 어디까지 했는지 동료에게 알려요.'],
+      ['비밀과 책임을 지켜요.', '회사의 물건과 정보를 소중하게 다루고 일하는 규칙을 잘 지켜요.']
+    ],
+    place: [
+      ['i-building', '회사가 잘 돌아가도록 도와요', '직원들이 일에 집중할 수 있도록 사무실을 관리해요.'],
+      ['i-monitor', '전문적인 사무 일에 도전', '컴퓨터 설치, 회사 물건 관리, 우편물 관리 등 총무 일을 배워요.'],
+      ['i-laptop', '디지털로 일하는 힘', '컴퓨터와 업무용 프로그램을 쓰면서 실제로 필요한 사무 능력을 키워요.'],
+      ['i-award', '믿고 맡기는 총무 담당자로', '도와주는 일을 넘어, 맡은 일을 스스로 해내는 전문가로 성장해요.']
+    ],
+    keywords: [
+      ['회사 물건 관리', '컴퓨터 같은 회사 물건 목록 관리'],
+      ['컴퓨터 설치', '모니터, PC 연결하고 설치하기'],
+      ['우편물 관리', '우편과 택배를 나누고 전달하기'],
+      ['사무실 관리', '일하기 좋은 사무실 만들기'],
+      ['자료 정리', '컴퓨터로 기록하고 정리하기']
+    ]
+  }
+];
+
+const CULTURE = [
+  ['i-message', '서로를 존중하는 일터', '영어 이름과 존댓말을 쓰고, 서로의 생각을 존중해요.'],
+  ['i-search', '나의 강점을 찾는 일터', '각자의 특성과 잘하는 일을 생각해서 맡을 일을 정해요.'],
+  ['i-book', '차근차근 실력을 키우는 일터', '알기 쉬운 업무 설명서와 단계별 교육으로 새로운 일에 도전해요.'],
+  ['i-users', '함께라서 든든한 일터', '동료들과 여러 행사와 활동에 참여하며 직업인으로서 경험을 쌓아요.']
+];
+
+/* ---------- 아래는 화면 그리기 (수정 불필요) ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico = id => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
+const DOT = { snack:'var(--snack-fill)', garden:'var(--garden-fill)', office:'var(--office-fill)' };
+
+document.getElementById('nav').innerHTML =
+  JOBS.map(j => `<a href="#${j.id}" data-sec="${j.id}"><span class="dot" style="background:${DOT[j.id]}" aria-hidden="true"></span>${esc(j.ko)}</a>`).join('') +
+  `<a href="#culture" data-sec="culture">일하는 문화</a>`;
+
+document.getElementById('jobcards').innerHTML = JOBS.map(j => `
+  <a class="jobcard ${j.card}" href="#${j.id}">
+    <span class="thumb"><img src="${j.scene.src}" width="${j.scene.w}" height="${j.scene.h}" alt="" aria-hidden="true"></span>
+    <span class="en" lang="en">${esc(j.en)}</span>
+    <span class="ko">${esc(j.ko)}</span>
+    <span class="cap">${esc(j.scene.cap)}</span>
+    <span class="go">직무 보기 ${ico('i-arrow')}</span>
+  </a>`).join('');
+
+document.getElementById('jobs').innerHTML = JOBS.map((j, k) => `
+  <section class="job ${j.theme}" id="${j.id}" aria-labelledby="${j.id}-title">
+    <div class="wrap">
+      <div class="job-head">
+        <div>
+          <p class="eyebrow accent" lang="en"><span class="dot" aria-hidden="true"></span>0${k+2}&nbsp;&nbsp;${esc(j.en)}</p>
+          <h2 id="${j.id}-title"><span class="sr-only">${esc(j.ko)}. </span>${esc(j.title)}</h2>
+          <p class="intro"><strong>${esc(j.ko)}</strong>${j.josa} ${esc(j.intro)}</p>
+        </div>
+      </div>
+
+      <figure class="scene">
+        <div class="strip" tabindex="0" role="region" aria-label="${esc(j.ko)} 그림"><img src="${j.scene.src}" width="${j.scene.w}" height="${j.scene.h}" alt="${esc(j.scene.alt)}" loading="lazy"></div>
+        <figcaption><b lang="en">${esc(j.scene.tag)}</b><span>${esc(j.scene.cap)}</span></figcaption>
+      </figure>
+
+      <div class="photos" role="group" aria-label="${esc(j.ko)} 업무 현장 사진">
+        ${j.photos.map(p => `<figure class="photo">${
+          p.src
+            ? `<img src="${esc(p.src)}" alt="${esc(p.label)}: ${esc(p.note)}" loading="lazy">`
+            : `<div class="ph" role="img" aria-label="${esc(p.label)} 사진 준비 중">${ico('i-image')}<strong>${esc(p.label)}</strong><span>${esc(p.note)}</span></div>`
+        }</figure>`).join('')}
+      </div>
+
+      <h3 class="sub">${esc(j.ko)} 크루가 되고 싶다면?</h3>
+      <ol class="want">
+        ${j.want.map((w, i) => `<li><span class="n" aria-hidden="true">0${i+1}</span><h4>${esc(w[0])}</h4><p>${esc(w[1])}</p></li>`).join('')}
+      </ol>
+
+      <h3 class="sub">${esc(j.ko)}${j.josa} 이런 곳이에요!</h3>
+      <ul class="place">
+        ${j.place.map(p => `<li><span class="ib">${ico(p[0])}</span><div><h4>${esc(p[1])}</h4><p>${esc(p[2])}</p></div></li>`).join('')}
+      </ul>
+
+      <h3 class="sub">주요 업무 한눈에 보기</h3>
+      <ul class="kw" aria-label="${esc(j.ko)} 주요 업무">
+        ${j.keywords.map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}
+      </ul>
+    </div>
+  </section>`).join('');
+
+document.getElementById('cgrid').innerHTML = CULTURE.map(c =>
+  `<li><span class="ib">${ico(c[0])}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></li>`).join('');
+
+/* 지금 보고 있는 직무를 상단 메뉴에 표시 */
+const links = [...document.querySelectorAll('.nav a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.toggleAttribute('aria-current', a.dataset.sec === e.target.id));
+    links.forEach(a => { if (a.dataset.sec === e.target.id) a.setAttribute('aria-current', 'true'); });
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['snack','garden','office','culture'].forEach(id => io.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
