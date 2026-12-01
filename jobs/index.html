@@ -155,6 +155,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .jc .big{font-size:clamp(64px,9vw,140px);line-height:.9;font-weight:900;letter-spacing:-.05em;color:var(--c)}
 .jc .h2{margin-top:26px}
 .jc .lead strong{color:var(--ink)}
+.jc .lead.one{max-width:none;margin-top:44px;font-size:clamp(18px,1.7vw,22px)}
+@media (min-width:1100px){.jc .lead.one{white-space:nowrap}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .duo .pic{aspect-ratio:4/5}
 .duo .pic:nth-child(2){margin-top:36px}
@@ -188,6 +190,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .kw li{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;padding:15px 2px;border-bottom:1px solid var(--line)}
 .kw li b{font-size:18px;font-weight:800;letter-spacing:-.02em;min-width:7.2em}
 .kw li span{font-size:16px;color:var(--ink-2)}
+.kw .kwp{aspect-ratio:16/8;margin-top:20px}
 
 /* 일하는 문화 */
 .culture{background:var(--soft)}
@@ -224,6 +227,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* 발표 모드 (넓은 화면): 섹션 하나 = 한 화면 */
 body.presenting .slide{height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:84px;padding-bottom:64px}
 body.presenting .fit{zoom:var(--z,1)}
+body.presenting .scene img{aspect-ratio:5/1}
+body.presenting .duo .pic{aspect-ratio:4/4.4}
+body.presenting .scene{margin-top:36px}
+body.presenting .jc .lead.one{margin-top:32px}
 
 /* 좁은 화면 */
 @media (max-width:900px){
@@ -296,7 +303,7 @@ body.presenting .fit{zoom:var(--z,1)}
 const COVER = [
   { job: 'snack',  tag: 'SNACK',  src: 'img/snack-shelf.jpg', alt: '크루가 스낵 진열대에 음료를 채우는 모습' },
   { job: 'garden', tag: 'GARDEN', src: 'img/garden-trim.jpg', alt: '크루가 장갑을 끼고 화단 식물을 다듬는 모습' },
-  { job: 'office', tag: 'OFFICE', src: 'img/office-it.jpg', alt: '크루가 서버실에서 컴퓨터 장비를 설치하는 모습' }
+  { job: 'office', tag: 'OFFICE', src: 'img/office-fix.jpg', alt: '크루가 드라이버로 컴퓨터 본체를 고치는 모습' }
 ];
 
 const JOBS = [
@@ -366,13 +373,13 @@ const JOBS = [
     intro: '컴퓨터를 설치하고, 회사 물건과 우편물을 관리해서 모두가 편하게 일하도록 돕는 일이에요.',
     scene: { src: 'img/scene-office.jpg', w: 1800, h: 446, cap: '스마트한 총무 전문가', alt: '두두가 노트북과 모니터를 설치하고, 페피가 태블릿으로 회사 물건을 확인하는 그림' },
     cover: [
-      { src: 'img/office-room.jpg', alt: '사무용품과 택배 상자를 정리해 둔 총무 업무 공간' },
-      { src: 'img/office-it.jpg',   alt: '크루가 서버실에서 컴퓨터 장비를 설치하는 모습' }
+      { src: 'img/office-mail.jpg', alt: '크루가 우편물과 택배를 카트에 정리하는 모습' },
+      { src: 'img/office-itroom.jpg', alt: '크루가 모니터와 컴퓨터가 있는 방에서 본체를 점검하는 모습' }
     ],
     want: [
-      ['정확하고 꼼꼼하게 일해요.', '컴퓨터, 사무용품, 우편물을 정해진 순서에 따라 관리해요.', 'img/office-shelf.jpg', '선반의 물품을 정리하는 모습'],
+      ['정확하고 꼼꼼하게 일해요.', '컴퓨터, 사무용품, 우편물을 정해진 순서에 따라 관리해요.', 'img/office-supply.jpg', '크루가 차와 커피 스틱을 칸에 맞춰 채우는 모습'],
       ['먼저 말하고 함께 나눠요.', '부탁받은 일을 정확하게 이해하고, 어디까지 했는지 동료에게 알려요.', 'img/office-meet.jpg', '회의실에서 함께 이야기하는 모습'],
-      ['비밀과 책임을 지켜요.', '회사의 물건과 정보를 소중하게 다루고 일하는 규칙을 잘 지켜요.', 'img/office-talk.jpg', '서류를 함께 확인하는 모습']
+      ['비밀과 책임을 지켜요.', '회사의 물건과 정보를 소중하게 다루고 일하는 규칙을 잘 지켜요.', 'img/office-it.jpg', '크루가 IT 장비를 설치하는 모습']
     ],
     place: [
       ['i-building', '회사가 잘 돌아가도록 도와요', '직원들이 일에 집중할 수 있도록 사무실을 관리해요.'],
@@ -386,7 +393,8 @@ const JOBS = [
       ['우편물 관리', '우편과 택배를 나누고 전달하기'],
       ['사무실 관리', '일하기 좋은 사무실 만들기'],
       ['자료 정리', '컴퓨터로 기록하고 정리하기']
-    ]
+    ],
+    kwPhoto: { src: 'img/office-room.jpg', alt: '사무용품과 택배 상자를 정리해 둔 총무 업무 공간' }
   }
 ];
 
@@ -450,10 +458,10 @@ JOBS.forEach((j, k) => {
         <p class="kicker rv" lang="en">JOB ${no}&nbsp;&nbsp;${j.en}</p>
         <div class="bigrow rv d1"><p class="big" lang="en" aria-hidden="true">${j.short}</p>${MASCOT[j.mascot]}</div>
         <h2 class="h2 rv d2" id="${j.id}-t"><span class="sr-only">${esc(j.ko)}. </span>${esc(j.title)}</h2>
-        <p class="lead rv d3"><strong>${esc(j.ko)}</strong>${j.josa} ${esc(j.intro)}</p>
       </div>
       <div class="duo">${j.cover.map((p, i) => `<div class="pic rv d${i + 2}">${img(p.src, p.alt)}</div>`).join('')}</div>
     </div>
+    <p class="lead one rv d3"><strong>${esc(j.ko)}</strong>${j.josa} ${esc(j.intro)}</p>
     <figure class="scene rv d4">
       <div class="strip" tabindex="0" role="region" aria-label="${esc(j.ko)} 그림">${img(j.scene.src, j.scene.alt, `width="${j.scene.w}" height="${j.scene.h}"`)}</div>
       <figcaption><b lang="en">${j.short}</b><span>${esc(j.scene.cap)}</span></figcaption>
@@ -482,6 +490,7 @@ JOBS.forEach((j, k) => {
       <div class="kw rv d3">
         <h3>주요 업무 한눈에 보기</h3>
         <ul aria-label="${esc(j.ko)} 주요 업무">${j.keywords.map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>
+        ${j.kwPhoto ? `<div class="pic kwp">${img(j.kwPhoto.src, j.kwPhoto.alt)}</div>` : ''}
       </div>
     </div>
   </div>
