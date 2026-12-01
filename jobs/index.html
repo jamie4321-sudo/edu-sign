@@ -134,7 +134,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* 02 직무 고르기 */
 .pick .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.pick .head .mascot{width:clamp(150px,16vw,230px)}
+.pick .head{align-items:flex-start}
+.pick .head .logo{width:clamp(150px,15vw,220px);margin-top:4px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .card{display:flex;flex-direction:column;text-decoration:none;border-radius:var(--r);background:var(--ct);overflow:hidden;transition:transform .35s var(--ease)}
 .card:hover{transform:translateY(-4px)}
@@ -237,7 +238,7 @@ body.presenting .jc .lead.one{margin-top:32px}
   .slide{padding:112px 20px 72px}
   .cover .fit,.jc .row,.place .row{grid-template-columns:1fr}
   .pick .head{flex-direction:column;align-items:flex-start}
-  .pick .head .mascot{order:-1;width:170px}
+  .pick .head .logo{order:-1;width:150px}
   .cards{grid-template-columns:1fr}
   .duo .pic:nth-child(2){margin-top:0}
   .scene{margin-top:32px}
@@ -436,7 +437,7 @@ let html = `
         <p class="kicker rv" lang="en">3 JOBS</p>
         <h2 class="h2 rv d1" id="pick-t">우리 팀에는<br>세 가지 일이 있어요</h2>
       </div>
-      <span class="mascot rv d2"><img class="bob" src="chars/wave.png" width="900" height="810" alt="링키지랩 캐릭터 두두와 페피가 손을 흔드는 모습"></span>
+      <img class="logo rv d2" src="chars/logo-black.png" width="449" height="175" alt="LINKAGE LAB">
     </div>
     <div class="cards">
       ${JOBS.map((j, i) => `<a class="card ${j.theme} rv d${i + 2}" href="#${j.id}">
