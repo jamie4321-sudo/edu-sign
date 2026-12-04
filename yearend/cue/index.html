@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="송년회 큐카드">
+<meta name="theme-color" content="#0b0d10">
+<meta name="robots" content="noindex">
+<title>송년회 발표 큐카드</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="링키지랩">
+<meta property="og:title" content="송년회 발표 큐카드">
+<meta property="og:description" content="연결의 시작, 스낵앤가든사업팀 2026 송년회 발표 스크립트">
+<meta property="og:url" content="https://linkagelab-edu.pages.dev/yearend/cue/">
+<meta property="og:image" content="https://linkagelab-edu.pages.dev/yearend/og-xmas.png?v=1">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary">
+<style>
+@font-face{font-family:"KBS";src:url(../fonts/kbs-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"KBS";src:url(../fonts/kbs-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"KBS";src:url(../fonts/kbs-extrabold.woff2) format("woff2");font-weight:800 900;font-display:swap}
+
+:root{
+  --bg:#0b0d10; --ink:#f3efe6; --dim:#8a8f98; --line:#22262d;
+  --gold:#f2c460; --cue:#7fd3c4; --cuebg:rgba(127,211,196,.12);
+  --fs:46px;
+}
+body.light{
+  --bg:#fbf8f2; --ink:#16181c; --dim:#7a7f88; --line:#e4dfd4;
+  --gold:#b5121b; --cue:#0f7a6a; --cuebg:rgba(15,122,106,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"KBS","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* 상단 */
+.top{display:flex;align-items:center;gap:18px;padding:18px 28px 14px;border-bottom:1px solid var(--line);flex:none}
+.sec-no{font-weight:900;font-size:30px;color:var(--gold);letter-spacing:-.02em;min-width:44px}
+.sec-title{font-weight:700;font-size:26px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:22px;color:var(--dim);font-variant-numeric:tabular-nums}
+.btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);
+  font:700 20px "KBS",sans-serif;height:48px;min-width:56px;padding:0 16px;border-radius:12px;cursor:pointer}
+.btn:active{background:var(--line)}
+.bar{height:4px;background:var(--line);flex:none}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+
+/* 카드 */
+.stage{flex:1;position:relative;overflow:hidden}
+.card{position:absolute;inset:0;padding:4vh 6vw 3vh;display:flex;flex-direction:column;justify-content:center;
+  overflow-y:auto;-webkit-overflow-scrolling:touch}
+.card.in{animation:in .22s ease-out}
+.card.back{animation:back .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes back{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+.ln{font-size:var(--fs);line-height:1.45;font-weight:400;letter-spacing:-.015em;word-break:keep-all}
+.ln+.ln{margin-top:.08em}
+.gap{height:calc(var(--fs) * .55)}
+.ln.hl{font-weight:800;color:var(--gold)}
+.ln b{font-weight:800;color:var(--gold)}
+.cue{display:inline-block;align-self:flex-start;font-size:calc(var(--fs) * .56);font-weight:700;color:var(--cue);
+  background:var(--cuebg);border-radius:10px;padding:.2em .7em;margin:.25em 0}
+.tag{display:inline-block;align-self:flex-start;font-size:calc(var(--fs) * .5);font-weight:800;color:var(--bg);
+  background:var(--ink);border-radius:8px;padding:.18em .6em;margin-bottom:.45em}
+.sechead{font-size:calc(var(--fs) * .55);font-weight:800;color:var(--dim);margin-bottom:.6em;letter-spacing:.02em}
+
+/* 하단 */
+.foot{flex:none;display:flex;align-items:center;gap:16px;padding:14px 28px 18px;border-top:1px solid var(--line);min-height:70px}
+.next-l{font-size:18px;font-weight:800;color:var(--dim);flex:none}
+.next{font-size:22px;color:var(--dim);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:10px;flex:none}
+.nav .btn{min-width:84px;font-size:24px}
+
+/* 목차 */
+.menu{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+.menu.on{display:flex;justify-content:flex-end}
+.panel{width:min(520px,92vw);height:100%;background:var(--bg);border-left:1px solid var(--line);
+  padding:calc(24px + env(safe-area-inset-top)) 24px 24px;overflow-y:auto}
+.panel h2{font-size:20px;color:var(--dim);font-weight:700;margin:6px 0 12px}
+.row{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.row .btn{flex:1}
+.toc button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;appearance:none;border:0;
+  background:transparent;color:var(--ink);font:700 24px "KBS",sans-serif;padding:16px 12px;border-radius:12px;cursor:pointer}
+.toc button span{color:var(--gold);font-weight:900;min-width:36px}
+.toc button.cur{background:var(--line)}
+.fsv{font-size:20px;color:var(--dim);align-self:center;min-width:60px;text-align:center}
+
+.tip{display:grid;grid-template-columns:minmax(6.5em,auto) 1fr;gap:.9em;align-items:baseline;
+  padding:.55em 0;border-bottom:1px solid var(--line)}
+.tip .tk{font-size:calc(var(--fs) * .62);font-weight:800;color:var(--gold)}
+.tip .tv{font-size:calc(var(--fs) * .82);line-height:1.35;word-break:keep-all}
+.end{font-size:calc(var(--fs) * 1.1);font-weight:900;color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="sec-no" id="secNo">01</div>
+  <div class="sec-title" id="secTitle"></div>
+  <div class="count" id="count"></div>
+  <button class="btn" id="menuBtn" aria-label="목차">목차</button>
+</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="stage" id="stage"></div>
+<div class="foot">
+  <div class="next-l">다음</div>
+  <div class="next" id="next"></div>
+  <div class="nav">
+    <button class="btn" id="prevBtn" aria-label="이전">◀</button>
+    <button class="btn" id="nextBtn" aria-label="다음">▶</button>
+  </div>
+</div>
+
+<div class="menu" id="menu">
+  <div class="panel" id="panel">
+    <h2>글자 크기</h2>
+    <div class="row">
+      <button class="btn" id="fsDown">가 작게</button>
+      <div class="fsv" id="fsv"></div>
+      <button class="btn" id="fsUp">가 크게</button>
+    </div>
+    <h2>화면</h2>
+    <div class="row">
+      <button class="btn" id="themeBtn">밝은 화면</button>
+      <button class="btn" id="firstBtn">처음으로</button>
+    </div>
+    <h2>순서</h2>
+    <div class="toc" id="toc"></div>
+  </div>
+</div>
+
+<script id="script" type="text/plain">
+## 00 발표 전 체크
+**호흡, 속도, 시선, 강조!**
+
+어려운 표현보다 이 네 가지가 중요해요.
+
+크루들이 내용을 이해하고 반응할 수 있도록
+**충분한 여유**를 주기.
+===
+> 오프닝 | 밝은 표정으로 크루들과 눈 맞추며 시작
+> 운영 점수 | 숫자는 평소보다 천천히, 박수 유도
+> AI 결과물 | 만든 크루 이름 말할 때 그 크루 바라보기
+> 마음톡톡 | 질문하고 2~3초 반응 기다리기
+===
+> 제주도 추억 | 발표보다 편하게 대화하듯
+> 2027년 목표 | 첫 번째, 두 번째 순서를 또렷하게
+> 마지막 인사 | 평소보다 느리게, 진심을 담아
+===
+[클로징 낭독 가이드]
+여러분이 있었기에,
+가능했던 2026년이었습니다.
+(크루들을 바라보며 2초 쉬기)
+여러분이 우리 팀의 자랑입니다.
+===
+[클로징 낭독 가이드]
+(한 박자 쉬고, 밝은 목소리로)
+어제보다 오늘 더 잘하고,
+오늘보다 내일 더 성장하는 우리!
+(미소를 지으며 힘 있게)
+올 한 해, 정말 정말 수고 많으셨습니다.
+===
+**준비 끝! 화면을 넘기면 오프닝이에요.**
+
+화면 오른쪽 터치 = 다음
+화면 왼쪽 터치 = 이전
+
+## 01 오프닝
+(밝은 표정, 크루들과 눈 맞추며)
+안녕하세요~ 제이미입니다!
+
+**여러분, 2026년 한 해는 어떠셨나요?**
+(크루들을 바라보며)
+===
+시간이 정말 눈 깜짝할 사이에 지나간 것 같아요~
+저만 그렇게 느끼는 건 아니겠죠?
+===
+그런데 지난 1년을 돌아보니,
+우리가 한 땀 한 땀 노력한 것들이 모여
+참 좋은 성과를 만들어 냈더라고요.
+===
+오늘은 우리가 올 한 해 어떤 일들을 해왔는지,
+또 얼마나 성장했는지 살펴보려고 합니다.
+
+## 02 2026년 우리의 성과
+자, 먼저 서비스 운영 점수입니다.
+
+서비스 운영 점수가 뭐냐면요~
+우리가 맡은 일을 얼마나 잘하고 있는지
+평가한 점수예요.
+===
+(숫자는 천천히!)
+이번 상반기에는 이렇게 평가를 받았는데요.
+
+거의 100점에 가깝죠?
+
+**굉장히 높은 점수입니다!**
+(박수 유도)
+===
+모두 각자의 자리에서 일을 잘해주신 덕분인데요.
+
+아직 12월 일정이 조금 남아 있으니,
+마지막까지 문제없이 잘 마무리해 봅시다!
+===
+그리고 올해 우리의 성과 목표 중 하나가
+AI를 잘 활용해 보자는 것이었어요.
+
+이것저것 만들어 보고, 업무에도 활용하다 보니
+그 결과물이 **무려 30개** 정도 되더라고요~
+===
+또 올해 1월부터는
+카카오모빌리티의 식물 관리도 맡게 되었죠.
+
+클로버가 관리를 맡은 뒤로,
+담당자께서 식물 관리가 굉장히 잘되고 있다고
+칭찬도 많이 해주셨답니다~
+===
+그리고 총무지원!
+
+작년에 시작해서 벌써 **1주년**을 맞았습니다.
+===
+이렇게 우리가 할 수 있는 일이 하나씩 늘어나면서,
+
+**더 넓은 분야에서 일할 수 있게 되었습니다.**
+
+## 03 AI로 달라진 우리의 업무
+(이름 말할 때 그 크루 바라보기)
+자~ 앞서 말씀드렸던 AI 결과물입니다.
+(화면을 가리키며)
+정말 많지요?
+===
+우리는 전문 디자이너가 아닌데,
+어떻게 이렇게 좋은 결과물을 만들 수 있었을까요?
+
+AI 프로그램도 점점 발전하면서
+우리가 만드는 결과물의 수준도 좋아지고 있습니다.
+===
+라면존 유리벽에 붙어 있는 안내물, 아시죠?
+
+그리고 오아시스에서 행사할 때마다
+챙겨 갔던 여러 가지 안내물도 있고요~
+
+이런 디자인을 AI로 만들어서
+실제 업무에 잘 활용해 보았습니다.
+===
+[재고관리 사이트]
+우리 스낵파트는 재고 관리가 굉장히 중요하죠?
+
+어떤 물품이 얼마나 남아 있는지
+잘 파악하고 있어야 하는데요.
+
+이를 위해 **마린**이 재고관리 사이트를 만들었습니다.
+===
+[오아시스 QC]
+이렇게 기록한 정보는
+오아시스 QC에서도 활용하고 있는데요.
+
+이건 **엔조**가 재고를 확인하고,
+필요한 물품을 주문하기 위해 만들었습니다.
+===
+[오아시스 QC]
+우리가 기록하는 중요한 정보를 활용해서
+유통기한도 확인하고, 재고도 잘 관리하고 있습니다.
+===
+[카트 정리 및 진열 완료 시간]
+요 카트 정리 화면은 **베라**가 만들었어요~
+
+우리는 카카오와 약속한 진열 완료 시간이 있잖아요?
+===
+[카트 정리 및 진열 완료 시간]
+그 시간을 잘 지키고 있는지 확인하려면
+여러분의 기록이 중요합니다.
+
+**백오피스로 돌아오면
+잊지 말고 꼭 기록해 주시기 바랍니다~**
+===
+[넘버스]
+다음은 여러분이 잘 사용하고 있는 넘버스입니다!
+
+우리가 진열하기 위해 가져가는 물품의 수량을
+출고 수량이라고 표현하는데요.
+
+이 수량을 정확하게 파악하기 위해 사용하고 있습니다.
+===
+[넘버스]
+다들 잘 써주고 계시죠~?
+
+**헤이든**이 만들었습니다.
+===
+[넘버스]
+그런데 여러분,
+이 앱을 사용하면서 좋은 점이 또 있어요.
+
+**매월 600장 이상의 종이를 아끼고 있습니다!**
+
+일하기도 편해지고,
+환경에도 도움이 되는 거죠~
+===
+[설비관리]
+다음은 **애셔**가 만든 설비관리입니다.
+
+우리가 매일 청소하는 설비가
+잘 관리되고 있는지,
+또 문제가 있는 곳은 없는지 확인할 수 있어요.
+===
+[가든 및 총무지원 관리]
+아지트 가드너들도
+현장에서 발견한 식물의 문제를
+사진으로 기록하고 공유하고 있고요.
+===
+[가든 및 총무지원 관리]
+총무지원에서는 업무가 잘 처리되고 있는지
+한눈에 확인할 수 있는 사이트를
+**찰스**가 만들어서 활용하고 있습니다.
+===
+이렇게 여러 가지 방법을 시도하면서
+
+**우리의 일하는 방식도
+조금씩 달라지고 있습니다.**
+
+## 04 스낵파트의 성장
+우리 스낵파트에서는 크루들이 일을 잘할 수 있도록
+8시간 크루들이 여러 가지 방법으로
+업무를 지원하고 있는데요.
+===
+[마음톡톡]
+**먼저, 마음톡톡입니다.**
+
+산책하면서 이야기를 나누는 면담 방식,
+어떠셨나요?
+
+회의실에서 이야기하는 것보다
+조금 더 편하지 않으셨어요?
+(2~3초 반응 기다리기)
+===
+[마음톡톡]
+아~ 음료수 마셔서 좋으셨다고요?
+(웃으며)
+
+일하면서 어려웠던 점이나 하고 싶었던 이야기들을
+산책하면서 조금 더 편하게 나눌 수 있었던 것 같아요~
+===
+[개별 맞춤 업무표]
+**두 번째는 개별 맞춤 업무표입니다.**
+
+지하 백오피스 냉장고에 붙어 있는 업무표,
+다들 아시죠?
+
+각자 캐릭터는 마음에 드시나요~?
+===
+[개별 맞춤 업무표]
+**마린**이 여러분의 특징과 예쁜 모습들을 담아서
+캐릭터로 만들었는데요.
+
+각자 맡은 업무를 확인하고,
+스스로 일을 해보면서
+책임감도 조금 더 생기셨을 것 같아요.
+===
+[리커버리데이 교육]
+**마지막으로 리커버리데이 교육입니다.**
+
+어떤 교육을 받았는지 기억나시나요~?
+===
+[리커버리데이 교육]
+로맨스 스캠!
+크루와 협업하기!
+AI 활용법!
+
+그리고 며칠 전에 진행했던 서비스 마인드 교육까지~
+===
+[리커버리데이 교육]
+우리가 일을 더 잘할 수 있도록
+교육 스탭분들께서 다양한 교육을 준비해 주셨습니다.
+===
+이 자리를 빌려,
+**교육 스탭과 사업운영유닛 스탭분들께
+감사의 박수를 부탁드립니다~**
+(박수 유도)
+
+## 05 가든관리의 성장
+자, 다음은 가든입니다.
+
+우리 가드너 크루들은
+어떤 일을 하면서 지냈을지 궁금하시죠~?
+
+가든관리도 이제 **2년**을 꽉 채워가고 있네요.
+===
+올해 우리 가드너들은
+식물에 문제가 생겼을 때 먼저 발견하고,
+사진으로 기록했습니다.
+
+그리고 환경을 생각해서
+다시 활용할 수 있는 식물은 재활용하기도 했고요.
+===
+실제로 어떻게 일을 하고 있는지 보여드릴게요~
+(화면을 가리키며)
+
+이건 **올리버**가 식물에 생긴 병이나 벌레를 관리하고,
+작업을 완료했다는 내용인데요.
+===
+이렇게 현장에서 사진을 등록하면
+어떤 문제가 있었는지,
+또 어떻게 해결했는지 빠르게 확인할 수 있습니다.
+===
+또 잘 모르는 식물이 있을 때는
+식물 도감을 찾아보면서
+어떻게 관리해야 하는지 공부하고 있어요.
+
+**식물을 관리하는 전문가가 되기 위해
+꾸준히 배우고 있습니다.**
+
+## 06 총무지원의 첫 번째 생일
+마지막으로 총무지원입니다.
+
+총무지원은 그동안 링키지랩에 없었던
+새로운 직무였는데요.
+===
+새로운 분야에 도전했다는 점,
+그리고 지난 1년 동안 안정적으로 운영했다는 점에서
+
+**큰 성과가 있었습니다.**
+===
+아직 총무지원에서 어떤 일을 하는지
+잘 모르는 크루들도 계실 텐데요.
+
+잠깐 보여드릴게요~
+===
+먼저 **아이티 지원** 업무입니다.
+
+컴퓨터, 노트북과 같은 전자기기를 관리하고,
+크루들이 잘 사용할 수 있도록 지원합니다.
+===
+그리고 **우편물과 택배**도 관리하고요.
+
+우리 스낵파트처럼 **탕비실**을 정리하고,
+필요한 물품도 챙깁니다.
+
+또 회사에서 사용하는 **차량**도 관리하고 있어요.
+===
+(차량 관리 사진을 가리키며)
+아, 이 사진은 예시로 넣은 사진인데요~
+**헤이든이네요? 하하!**
+===
+이렇게 총무지원에서는
+다양한 분야의 업무를 수행하고 있습니다.
+
+## 07 2026년 우리의 즐거웠던 순간들
+(대화하듯 편하게)
+자~ 올해 4월에 우리 **제주도** 다녀왔었죠?
+
+링키지랩 **창립 10주년**을 기념해서 다녀왔는데요.
+
+날씨도 너무 좋았고요~
+===
+무엇보다 비싸고 좋은 숙소에서 먹었던
+맛있는 조식이 저는 아직도 기억에 남습니다.
+(웃으며)
+===
+**여러분은 어떤 순간이 가장 기억에 남으세요~?**
+(2~3초 반응 기다리기)
+===
+모두 마지막 날까지 안전 수칙을 잘 지켜주셔서
+문제없이 즐겁게 잘 다녀올 수 있었습니다.
+===
+그리고 며칠 전에 진행했던 **오티즘레이스!**
+
+행사 당일에는 비가 와서 아쉬웠지만,
+그동안 우리가 차곡차곡 쌓아온 레이스 기록을 모아
+의미 있는 기부금도 전달할 수 있었습니다.
+===
+일하는 순간뿐만 아니라
+
+**이렇게 즐거운 추억도 많이 만들었던
+한 해였습니다.**
+
+## 08 2027년, 우리가 나아갈 방향
+(첫 번째, 두 번째 순서를 또렷하게)
+자, 이제 2027년을 이야기해 볼까요?
+
+내년에는 우리 회사의 목표와 방향에 맞춰
+우리 팀도 크게 **세 가지**를 해보고자 합니다.
+===
+[하나]
+**첫 번째, 각자의 분야에서 전문가가 되어 보는 겁니다.**
+
+예를 들어, 물품을 정확하고 깔끔하게 진열하는 능력은
+정리수납 전문가로 성장할 수 있는 기술이 될 수 있고요.
+===
+[하나]
+조경관리와 총무지원에서도
+각 분야의 전문적인 기술을 충분히 배울 수 있습니다.
+
+지금 우리가 하고 있는 일도
+꾸준히 배우고 경험을 쌓으면
+나만의 전문적인 기술이 될 수 있다는 거예요.
+===
+[둘]
+**두 번째, 일하기 편한 환경을 만드는 겁니다.**
+
+AI를 활용해서 복잡한 업무는 조금 더 쉽게,
+같은 내용을 여러 번 기록하는 일은 줄이면서
+편리하게 일할 수 있는 방법을 찾아보려고 합니다.
+===
+[셋]
+**세 번째, 새로운 일에 도전할 기회를 만드는 겁니다.**
+
+우리 크루들이 지금 하고 있는 일뿐만 아니라
+여러 분야에서 일해 볼 수 있도록
+새로운 기회를 만들어 보고자 합니다.
+===
+물론 이 목표를 이루기 위해서는
+여러분의 역할이 굉장히 중요한데요.
+
+각자의 자리에서 맡은 일을 잘해주셔야
+우리 팀이 할 수 있는 일도 늘어나고,
+더 많은 기회를 만들어 갈 수 있습니다.
+
+## 09 2027년, 우리가 실천할 네 가지 약속
+그렇다면 내년에는 우리가
+어떤 모습으로 일하면 좋을까요?
+
+어렵지 않습니다.
+**네 가지만 기억해 주세요~**
+===
+[약속 1]
+**첫 번째, 정확하게 일해요.**
+
+스낵 크루들은 유통기한과 진열 수량을 잘 확인하고,
+
+가드너들은 식물에 병이나 벌레가 생기지 않았는지
+꼼꼼하게 살펴보고,
+===
+[약속 1]
+총무지원 크루들도 맡은 업무를
+정확하게 처리하는 겁니다.
+
+이렇게 작은 일부터 정확하게 해내면서
+전문가로 성장했으면 좋겠습니다.
+===
+[약속 2]
+**두 번째, 편리하고 안전하게 일해요.**
+
+AI를 활용하면서 업무가 편리해졌지만,
+그만큼 조심해야 할 것도 있습니다.
+
+바로 **보안**인데요.
+===
+[약속 2]
+내 이름, 전화번호와 같은 개인정보나
+회사의 중요한 정보가 밖으로 나가지 않도록
+잘 확인하고 조심해 주세요.
+===
+[약속 3]
+**세 번째, 꾸준히 배워요.**
+
+내년에는 지금까지 해보지 않았던
+새로운 업무를 맡게 될 수도 있어요.
+
+처음부터 잘해야 한다는 부담은 갖지 않으셔도 됩니다.
+===
+[약속 3]
+차근차근 매뉴얼을 보면서 배우고,
+모르는 것은 물어보면 됩니다.
+
+새로운 일에 도전하는 것만으로도
+충분히 훌륭한 일이니까요.
+
+**우리 자신감을 갖고 도전해 봐요!**
+===
+[약속 4]
+**네 번째, 사람과 환경을 소중하게 생각해요.**
+
+동료와 이야기할 때는
+상대방을 배려하는 말과 행동을 해주시고요.
+
+위험한 곳에서 일할 때는
+안전 수칙을 꼭 지켜주세요.
+===
+[약속 4]
+그리고 환경을 소중하게 생각하는 마음으로
+2027년에는 여러 가지 활동도 해볼 예정입니다.
+===
+**정확하게 일하기,
+편리하고 안전하게 일하기,
+꾸준히 배우기,
+사람과 환경을 소중하게 생각하기!**
+
+이 네 가지를 잘 기억해 주세요~
+
+## 10 클로징
+(평소보다 느리게, 진심을 담아)
+(크루들을 천천히 바라보며)
+자, 이렇게 우리의 2026년을 돌아봤는데요.
+
+여러분이 있었기에,
+가능했던 2026년이었습니다.
+(크루들을 바라보며 2초 쉬기)
+===
+올해도 우리가 할 수 있는 일이 하나씩 늘어났듯이,
+내년에도 새로운 경험을 쌓으면서
+같이 성장했으면 좋겠습니다.
+===
+**여러분이 우리 팀의 자랑입니다.**
+(한 박자 쉬고, 밝은 목소리로)
+===
+어제보다 오늘 더 잘하고,
+오늘보다 내일 더 성장하는 우리!
+(미소를 지으며 힘 있게)
+
+**올 한 해, 정말 정말 수고 많으셨습니다.**
+===
+**여러분, 메리 크리스마스!**
+
+**그리고 해피 뉴 이어~**
+===
+지금까지 제이미였습니다.
+
+**감사합니다!**
+(미소를 지으며 인사)
+</script>
+
+<script>
+(function(){
+  // 스크립트 파싱
+  var raw=document.getElementById('script').textContent;
+  var sections=[], cards=[];
+  raw.split(/^## /m).forEach(function(block){
+    block=block.replace(/\s+$/,''); if(!block.trim()) return;
+    var nl=block.indexOf('\n'); var head=block.slice(0,nl).trim(); var body=block.slice(nl+1);
+    var m=head.match(/^(\d+)\s+(.*)$/);
+    var si=sections.length; sections.push({no:m[1],title:m[2],start:cards.length});
+    body.split(/^===\s*$/m).forEach(function(c,ci){
+      cards.push({sec:si,first:ci===0,text:c.replace(/^\n+|\n+$/g,'')});
+    });
+  });
+  sections.forEach(function(s,i){s.end=(i+1<sections.length?sections[i+1].start:cards.length)-1});
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+
+  function render(card){
+    var html='', lines=card.text.split('\n'), inBold=false;
+    if(card.first) html+='<div class="sechead">'+sections[card.sec].no+'  '+esc(sections[card.sec].title)+'</div>';
+    lines.forEach(function(l){
+      var t=l.trim();
+      if(!t){html+='<div class="gap"></div>';return}
+      if(/^\(.*\)$/.test(t)){html+='<div class="cue">'+esc(t.slice(1,-1))+'</div>';return}
+      if(t.charAt(0)==='>'){var p=t.slice(1).split('|');html+='<div class="tip"><div class="tk">'+esc(p[0].trim())+'</div><div class="tv">'+inline((p[1]||'').trim())+'</div></div>';return}
+      if(/^\[.*\]$/.test(t)){html+='<div class="tag">'+esc(t.slice(1,-1))+'</div>';return}
+      // 여러 줄 굵게 처리
+      var whole=false;
+      if(inBold){whole=true; if(t.endsWith('**')){t=t.slice(0,-2);inBold=false}}
+      else if(t.startsWith('**') && t.indexOf('**',2)===-1){whole=true;inBold=true;t=t.slice(2)}
+      else if(t.startsWith('**') && t.endsWith('**') && t.indexOf('**',2)===t.length-2){whole=true;t=t.slice(2,-2)}
+      html+= whole ? '<div class="ln hl">'+esc(t)+'</div>' : '<div class="ln">'+inline(t)+'</div>';
+    });
+    return html;
+  }
+  function plain(card){
+    var ls=card.text.split('\n').map(function(l){return l.trim()})
+      .map(function(l){return l.charAt(0)==='>'?l.slice(1).replace('|',':'):l})
+      .filter(function(l){return l && !/^\(.*\)$/.test(l) && !/^\[.*\]$/.test(l)});
+    return (ls[0]||'').replace(/\*\*/g,'');
+  }
+
+  var $=function(id){return document.getElementById(id)};
+  var stage=$('stage'), idx=+(localStorage.getItem('cue-idx')||0);
+  if(!(idx>=0&&idx<cards.length)) idx=0;
+  var fs=+(localStorage.getItem('cue-fs')||0)||(window.innerWidth<700?30:46);
+  var light=localStorage.getItem('cue-light')==='1';
+
+  function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');$('fsv').textContent=fs;localStorage.setItem('cue-fs',fs)}
+  function applyTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'어두운 화면':'밝은 화면';
+    document.querySelector('meta[name=theme-color]').content=light?'#fbf8f2':'#0b0d10'}
+
+  function show(dir){
+    var c=cards[idx], s=sections[c.sec];
+    var el=document.createElement('div'); el.className='card'+(dir>0?' in':dir<0?' back':'');
+    el.innerHTML=render(c);
+    if(idx===cards.length-1) el.innerHTML+='<div class="gap"></div><div class="ln end">끝! 수고했어요 제이미</div>';
+    stage.innerHTML=''; stage.appendChild(el);
+    $('secNo').textContent=s.no; $('secTitle').textContent=s.title;
+    $('count').textContent=(idx-s.start+1)+' / '+(s.end-s.start+1);
+    $('bar').style.width=((idx+1)/cards.length*100)+'%';
+    var n=cards[idx+1];
+    $('next').textContent = !n ? '마지막 카드' : (n.sec!==c.sec ? sections[n.sec].no+' '+sections[n.sec].title+'  ▸  ' : '')+plain(n);
+    localStorage.setItem('cue-idx',idx);
+    document.querySelectorAll('.toc button').forEach(function(b,i){b.classList.toggle('cur',i===c.sec)});
+  }
+  function go(d){var j=idx+d; if(j<0||j>=cards.length) return; idx=j; show(d)}
+
+  // 목차
+  sections.forEach(function(s,i){
+    var b=document.createElement('button'); b.innerHTML='<span>'+s.no+'</span>'+esc(s.title);
+    b.onclick=function(){idx=s.start;closeMenu();show(1)}; $('toc').appendChild(b);
+  });
+  function openMenu(){$('menu').classList.add('on')}
+  function closeMenu(){$('menu').classList.remove('on')}
+  $('menuBtn').onclick=openMenu;
+  $('menu').onclick=function(e){if(e.target===this) closeMenu()};
+  $('fsDown').onclick=function(){fs=Math.max(24,fs-4);applyFs()};
+  $('fsUp').onclick=function(){fs=Math.min(96,fs+4);applyFs()};
+  $('themeBtn').onclick=function(){light=!light;localStorage.setItem('cue-light',light?'1':'0');applyTheme()};
+  $('firstBtn').onclick=function(){idx=0;closeMenu();show(-1)};
+  $('prevBtn').onclick=function(){go(-1)};
+  $('nextBtn').onclick=function(){go(1)};
+
+  // 화면 터치: 왼쪽 3분의 1 = 이전, 나머지 = 다음 / 스와이프
+  var sx=0, sy=0, moved=false;
+  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
+  stage.addEventListener('touchmove',function(){moved=true},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3){go(dx<0?1:-1)}
+    else if(!moved || (Math.abs(dx)<10&&Math.abs(dy)<10)){go(t.clientX<window.innerWidth/3?-1:1)}
+    e.preventDefault();
+  });
+  stage.addEventListener('click',function(e){ if(e.pointerType==='touch') return; go(e.clientX<window.innerWidth/3?-1:1)});
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(-1)}
+    else if(e.key==='Escape') closeMenu();
+  });
+
+  // 화면 꺼짐 방지
+  var lock=null;
+  function wake(){ if('wakeLock' in navigator && !lock){navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})}).catch(function(){})} }
+  document.addEventListener('touchstart',wake,{passive:true});
+  document.addEventListener('click',wake);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible') wake()});
+
+  applyFs(); applyTheme(); show(0); wake();
+})();
+</script>
+</body>
+</html>
