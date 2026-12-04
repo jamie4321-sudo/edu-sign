@@ -27,7 +27,7 @@
 :root{
   --bg:#0b0d10; --ink:#f3efe6; --dim:#8a8f98; --line:#22262d;
   --gold:#f2c460; --cue:#7fd3c4; --cuebg:rgba(127,211,196,.12);
-  --fs:46px;
+  --fs:36px;
 }
 body.light{
   --bg:#fbf8f2; --ink:#16181c; --dim:#7a7f88; --line:#e4dfd4;
@@ -672,10 +672,10 @@ AI를 활용하면서 업무가 편리해졌지만,
   var $=function(id){return document.getElementById(id)};
   var stage=$('stage'), idx=+(localStorage.getItem('cue-idx')||0);
   if(!(idx>=0&&idx<cards.length)) idx=0;
-  var fs=+(localStorage.getItem('cue-fs')||0)||(window.innerWidth<700?30:46);
+  var fs=+(localStorage.getItem('cue-fs2')||0)||(window.innerWidth<700?26:36);
   var light=localStorage.getItem('cue-light')==='1';
 
-  function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');$('fsv').textContent=fs;localStorage.setItem('cue-fs',fs)}
+  function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');$('fsv').textContent=fs;localStorage.setItem('cue-fs2',fs)}
   function applyTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'어두운 화면':'밝은 화면';
     document.querySelector('meta[name=theme-color]').content=light?'#fbf8f2':'#0b0d10'}
 
