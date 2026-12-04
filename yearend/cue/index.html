@@ -134,7 +134,6 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
   <div class="sec-title" id="secTitle"></div>
   <img class="thumb" id="thumb" alt="" hidden>
   <div class="count" id="count"></div>
-  <button class="btn mode" id="modeBtn">흐르기</button>
   <button class="btn" id="menuBtn" aria-label="목차">목차</button>
 </div>
 <div class="bar"><i id="bar"></i></div>
@@ -205,8 +204,8 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 ===
 **준비 끝! 이제 오프닝이에요.**
 
-카드: 오른쪽 터치 다음, 왼쪽 터치 이전
-흐르기: 화면 톡 치면 멈춤과 다시 시작
+오른쪽 터치 = 다음
+왼쪽 터치 = 이전
 
 ## 01 오프닝
 @@s01
@@ -881,12 +880,12 @@ AI를 활용하면서 업무가 편리해졌지만,
     flow.scrollTop=el.offsetTop-readY(); curCard=-1; mark(items.indexOf(el.firstElementChild));
   }
   function setMode(on){
-    fm=on; document.body.classList.toggle('fm',on); $('modeBtn').textContent=on?'카드':'흐르기';
+    fm=on; document.body.classList.toggle('fm',on); 
     if(on){buildFlow(); placeLine(); scrollToCard(idx)} else {setPlay(false); show(0)}
     localStorage.setItem('cue-fm',on?'1':'0');
   }
   function showSpd(){$('fSpd').textContent='속도 '+cps.toFixed(1);localStorage.setItem('cue-cps',cps); if(fm){var keep=tAtScroll(); var ratio=T?keep/T:0; measure(); tPos=ratio*T}}
-  $('modeBtn').onclick=function(){setMode(!fm)};
+  
   $('fPlay').onclick=startWithCount;
   $('fSlow').onclick=function(){cps=Math.max(2.5,cps-0.5);showSpd()};
   $('fFast').onclick=function(){cps=Math.min(10,cps+0.5);showSpd()};
@@ -905,7 +904,7 @@ AI를 활용하면서 업무가 편리해졌지만,
 
 
   applyFs(); applyTheme(); show(0); wake(); showSpd();
-  if(localStorage.getItem('cue-fm')==='1') setMode(true);
+
 })();
 </script>
 </body>
