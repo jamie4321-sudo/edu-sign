@@ -874,10 +874,12 @@ AI를 활용하면서 업무가 편리해졌지만,
     playing=on; $('fPlay').textContent=on?'❚❚ 멈춤':'▶ 시작'; $('fPlay').classList.toggle('on',on);
     if(on){tPos=tAtScroll(); last=performance.now(); requestAnimationFrame(tick)}
   }
-  var cdTimer=null;
+  var cdTimer=null, everPlayed=false;
   function startWithCount(){
     if(playing){setPlay(false);return}
     if(cdTimer) return;
+    if(everPlayed){setPlay(true);return}
+    everPlayed=true;
     var n=3, el=$('count3'); el.textContent=n; el.classList.add('on');
     cdTimer=setInterval(function(){n--; if(n>0){el.textContent=n}else{clearInterval(cdTimer);cdTimer=null;el.classList.remove('on');setPlay(true)}},700);
   }
