@@ -73,8 +73,8 @@ body{display:flex;flex-direction:column;
 
 /* 하단 */
 .foot{flex:none;display:flex;align-items:center;gap:16px;padding:14px 28px 18px;border-top:1px solid var(--line);min-height:70px}
-.next-l{font-size:18px;font-weight:800;color:var(--dim);flex:none}
-.next{font-size:22px;color:var(--dim);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-l{font-size:18px;font-weight:800;color:var(--dim);flex:none;align-self:flex-start;padding-top:2px}
+.next{font-size:21px;line-height:1.4;color:var(--dim);flex:1;white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:keep-all}
 .nav{display:flex;gap:10px;flex:none}
 .nav .btn{min-width:84px;font-size:24px}
 
@@ -666,7 +666,7 @@ AI를 활용하면서 업무가 편리해졌지만,
     var ls=card.text.split('\n').map(function(l){return l.trim()})
       .map(function(l){return l.charAt(0)==='>'?l.slice(1).replace('|',':'):l})
       .filter(function(l){return l && !/^\(.*\)$/.test(l) && !/^\[.*\]$/.test(l)});
-    return (ls[0]||'').replace(/\*\*/g,'');
+    return ls.slice(0,3).join('\n').replace(/\*\*/g,'');
   }
 
   var $=function(id){return document.getElementById(id)};
@@ -689,7 +689,7 @@ AI를 활용하면서 업무가 편리해졌지만,
     $('count').textContent=(idx-s.start+1)+' / '+(s.end-s.start+1);
     $('bar').style.width=((idx+1)/cards.length*100)+'%';
     var n=cards[idx+1];
-    $('next').textContent = !n ? '마지막 카드' : (n.sec!==c.sec ? sections[n.sec].no+' '+sections[n.sec].title+'  ▸  ' : '')+plain(n);
+    $('next').textContent = !n ? '마지막 카드' : (n.sec!==c.sec ? '▸ '+sections[n.sec].no+' '+sections[n.sec].title+'\n' : '')+plain(n);
     localStorage.setItem('cue-idx',idx);
     document.querySelectorAll('.toc button').forEach(function(b,i){b.classList.toggle('cur',i===c.sec)});
   }
