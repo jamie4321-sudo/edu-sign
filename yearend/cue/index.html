@@ -125,6 +125,9 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 .turn{align-self:flex-end;display:flex;align-items:center;gap:.4em;margin-top:.35em;background:var(--gold);color:var(--bg);
   border-radius:999px;padding:.22em .45em .22em .9em;font-size:calc(var(--fs) * .6);font-weight:900;box-shadow:0 0 0 4px rgba(242,196,96,.18)}
 .turn b{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:999px;background:var(--bg);color:var(--gold);font-size:.9em;padding:0 .35em}
+.timer{font-size:17px;color:var(--dim);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:8px;cursor:pointer;min-width:52px;text-align:center}
+.timer.run{color:var(--ink)}
+.timer.pause{opacity:.5}
 .end{font-size:calc(var(--fs) * 1.1);font-weight:900;color:var(--gold)}
 </style>
 </head>
@@ -132,8 +135,10 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 <div class="top">
   <div class="sec-no" id="secNo">01</div>
   <div class="sec-title" id="secTitle"></div>
+  <div class="timer" id="timer">0:00</div>
   <img class="thumb" id="thumb" alt="" hidden>
   <div class="count" id="count"></div>
+  <button class="btn mode" id="modeBtn">흐르기</button>
   <button class="btn" id="menuBtn" aria-label="목차">목차</button>
 </div>
 <div class="bar"><i id="bar"></i></div>
@@ -169,6 +174,7 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
     <div class="row">
       <button class="btn" id="themeBtn">밝은 화면</button>
       <button class="btn" id="firstBtn">처음으로</button>
+      <button class="btn" id="tReset">타이머 0으로</button>
     </div>
     <h2>순서</h2>
     <div class="toc" id="toc"></div>
@@ -204,8 +210,8 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 ===
 **준비 끝! 이제 오프닝이에요.**
 
-오른쪽 터치 = 다음
-왼쪽 터치 = 이전
+카드: 오른쪽 터치 다음, 왼쪽 터치 이전
+흐르기: 화면 톡 치면 멈춤과 다시 시작
 
 ## 01 오프닝
 @@s01
@@ -852,6 +858,7 @@ AI를 활용하면서 업무가 편리해졌지만,
     var ci=+card.dataset.i; if(ci===curCard) return; curCard=ci;
     [].forEach.call(flowIn.children,function(c,k){c.classList.toggle('past',k<ci)});
     idx=ci; var c=cards[ci], s=sections[c.sec];
+    if(c.sec>=1 && !localStorage.getItem('cue-tstarted')){localStorage.setItem('cue-tstarted','1'); tStart()}
     $('secNo').textContent=s.no; $('secTitle').textContent=s.title;
     var th=$('thumb'); if(c.shot){th.src='img/'+c.shot+'.jpg';th.hidden=false}else th.hidden=true;
     localStorage.setItem('cue-idx',ci);
@@ -880,12 +887,13 @@ AI를 활용하면서 업무가 편리해졌지만,
     flow.scrollTop=el.offsetTop-readY(); curCard=-1; mark(items.indexOf(el.firstElementChild));
   }
   function setMode(on){
-    fm=on; document.body.classList.toggle('fm',on); 
+    fm=on; document.body.classList.toggle('fm',on); $('modeBtn').textContent=on?'카드':'흐르기'; 
     if(on){buildFlow(); placeLine(); scrollToCard(idx)} else {setPlay(false); show(0)}
     localStorage.setItem('cue-fm',on?'1':'0');
   }
   function showSpd(){$('fSpd').textContent='속도 '+cps.toFixed(1);localStorage.setItem('cue-cps',cps); if(fm){var keep=tAtScroll(); var ratio=T?keep/T:0; measure(); tPos=ratio*T}}
   
+  $('modeBtn').onclick=function(){setMode(!fm)};
   $('fPlay').onclick=startWithCount;
   $('fSlow').onclick=function(){cps=Math.max(2.5,cps-0.5);showSpd()};
   $('fFast').onclick=function(){cps=Math.min(10,cps+0.5);showSpd()};
@@ -903,7 +911,22 @@ AI를 활용하면서 업무가 편리해졌지만,
   var oldFs=applyFs; applyFs=function(){var k=fm?tAtScroll():0; oldFs(); if(fm){measure(); var r=yAt(k); flow.scrollTop=r.y-readY()}};
 
 
-  applyFs(); applyTheme(); show(0); wake(); showSpd();
+  // ===== 타이머 =====
+  // cue-t0 = 시작 시각(ms), cue-tacc = 멈춘 동안 쌓인 시간, cue-trun = 1이면 흐르는 중
+  function tGet(){var acc=+(localStorage.getItem('cue-tacc')||0), t0=+(localStorage.getItem('cue-t0')||0), run=localStorage.getItem('cue-trun')==='1'; return {acc:acc,t0:t0,run:run,ms:acc+(run?Date.now()-t0:0)}}
+  function tStart(){var g=tGet(); if(g.run) return; localStorage.setItem('cue-t0',Date.now()); localStorage.setItem('cue-trun','1'); tDraw()}
+  function tPause(){var g=tGet(); if(!g.run) return; localStorage.setItem('cue-tacc',g.ms); localStorage.setItem('cue-trun','0'); tDraw()}
+  function tReset(){localStorage.setItem('cue-tacc',0); localStorage.setItem('cue-trun','0'); localStorage.removeItem('cue-tstarted'); tDraw()}
+  function tDraw(){var g=tGet(), sec=Math.floor(g.ms/1000), el=$('timer');
+    el.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);
+    el.classList.toggle('run',g.run); el.classList.toggle('pause',!g.run&&g.ms>0)}
+  $('timer').onclick=function(e){e.stopPropagation(); if(tGet().run) tPause(); else tStart()};
+  $('tReset').onclick=function(){tReset()};
+  setInterval(tDraw,500);
+  var _show=show; show=function(d){_show(d); if(cards[idx].sec>=1 && !localStorage.getItem('cue-tstarted')){localStorage.setItem('cue-tstarted','1'); tStart()}};
+
+  applyFs(); applyTheme(); show(0); wake(); showSpd(); tDraw();
+  if(localStorage.getItem('cue-fm')==='1') setMode(true);
 
 })();
 </script>
