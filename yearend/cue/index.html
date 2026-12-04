@@ -27,11 +27,11 @@
 :root{
   --bg:#0b0d10; --ink:#f3efe6; --dim:#8a8f98; --line:#22262d;
   --gold:#f2c460; --cue:#7fd3c4; --cuebg:rgba(127,211,196,.12);
-  --fs:36px;
+  --fs:36px; --ov:#ff7fa8;
 }
 body.light{
   --bg:#fbf8f2; --ink:#16181c; --dim:#7a7f88; --line:#e4dfd4;
-  --gold:#b5121b; --cue:#0f7a6a; --cuebg:rgba(15,122,106,.1);
+  --gold:#b5121b; --cue:#0f7a6a; --cuebg:rgba(15,122,106,.1); --ov:#d6246e;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -121,6 +121,7 @@ body.fm .readline{display:block;position:fixed;left:0;right:0;height:3px;backgro
 .play.on{background:transparent;color:var(--gold)}
 body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;font:900 200px "KBS",sans-serif;color:var(--gold);background:rgba(0,0,0,.35);z-index:15;pointer-events:none}
 .past{opacity:.38;transition:opacity .4s}
+.ov{font-style:normal;font-weight:900;color:var(--ov);text-decoration:underline wavy;text-decoration-thickness:2px;text-underline-offset:.18em}
 .end{font-size:calc(var(--fs) * 1.1);font-weight:900;color:var(--gold)}
 </style>
 </head>
@@ -177,6 +178,7 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 **호흡, 속도, 시선, 강조!**
 
 어려운 표현보다 이 네 가지가 중요해요.
+^^분홍 글씨^^는 크게, 과장해서!
 
 크루들이 내용을 이해하고 반응할 수 있도록
 **충분한 여유**를 주기.
@@ -230,7 +232,7 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 
 거의 100점에 가깝죠?
 
-**굉장히 높은 점수입니다!**
+**^^굉장히^^ 높은 점수입니다!**
 (박수 유도)
 ===
 모두 각자의 자리에서 일을 잘해주신 덕분인데요.
@@ -242,18 +244,18 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 AI를 잘 활용해 보자는 것이었어요.
 
 이것저것 만들어 보고, 업무에도 활용하다 보니
-그 결과물이 **무려 30개** 정도 되더라고요~
+그 결과물이 ^^무려^^ **30개** 정도 되더라고요~
 ===
 또 올해 1월부터는
 카카오모빌리티의 식물 관리도 맡게 되었죠.
 
 클로버가 관리를 맡은 뒤로,
-담당자께서 식물 관리가 굉장히 잘되고 있다고
-칭찬도 많이 해주셨답니다~
+담당자께서 식물 관리가 ^^굉장히^^ 잘되고 있다고
+칭찬도 ^^많이^^ 해주셨답니다~
 ===
 그리고 총무지원!
 
-작년에 시작해서 벌써 **1주년**을 맞았습니다.
+작년에 시작해서 ^^벌써^^ **1주년**을 맞았습니다.
 ===
 이렇게 우리가 할 수 있는 일이 하나씩 늘어나면서,
 
@@ -264,7 +266,7 @@ AI를 잘 활용해 보자는 것이었어요.
 (이름 말할 때 그 크루 바라보기)
 자~ 앞서 말씀드렸던 AI 결과물입니다.
 (화면을 가리키며)
-정말 많지요?
+^^정말^^ 많지요?
 ===
 우리는 전문 디자이너가 아닌데,
 어떻게 이렇게 좋은 결과물을 만들 수 있었을까요?
@@ -282,7 +284,7 @@ AI 프로그램도 점점 발전하면서
 ===
 @s04
 [재고관리 사이트]
-우리 스낵파트는 재고 관리가 굉장히 중요하죠?
+우리 스낵파트는 재고 관리가 ^^굉장히^^ 중요하죠?
 
 어떤 물품이 얼마나 남아 있는지
 잘 파악하고 있어야 하는데요.
@@ -330,7 +332,7 @@ AI 프로그램도 점점 발전하면서
 그런데 여러분,
 이 앱을 사용하면서 좋은 점이 또 있어요.
 
-**매월 600장 이상의 종이를 아끼고 있습니다!**
+**매월 ^^600장 이상^^의 종이를 아끼고 있습니다!**
 
 일하기도 편해지고,
 환경에도 도움이 되는 거죠~
@@ -374,7 +376,7 @@ AI 프로그램도 점점 발전하면서
 (2~3초 반응 기다리기)
 ===
 [마음톡톡]
-아~ 음료수 마셔서 좋으셨다고요?
+^^아~^^ 음료수 마셔서 좋으셨다고요?
 (웃으며)
 
 일하면서 어려웠던 점이나 하고 싶었던 이야기들을
@@ -488,7 +490,7 @@ AI 활용법!
 @ga-car
 (차량 관리 사진을 가리키며)
 아, 이 사진은 예시로 넣은 사진인데요~
-**헤이든이네요? 하하!**
+**헤이든이네요? ^^하하!^^**
 ===
 이렇게 총무지원에서는
 다양한 분야의 업무를 수행하고 있습니다.
@@ -500,9 +502,9 @@ AI 활용법!
 
 링키지랩 **창립 10주년**을 기념해서 다녀왔는데요.
 
-날씨도 너무 좋았고요~
+날씨도 ^^너무^^ 좋았고요~
 ===
-무엇보다 비싸고 좋은 숙소에서 먹었던
+무엇보다 ^^비싸고 좋은^^ 숙소에서 먹었던
 맛있는 조식이 저는 아직도 기억에 남습니다.
 (웃으며)
 ===
@@ -560,7 +562,7 @@ AI를 활용해서 복잡한 업무는 조금 더 쉽게,
 새로운 기회를 만들어 보고자 합니다.
 ===
 물론 이 목표를 이루기 위해서는
-여러분의 역할이 굉장히 중요한데요.
+여러분의 역할이 ^^굉장히^^ 중요한데요.
 
 각자의 자리에서 맡은 일을 잘해주셔야
 우리 팀이 할 수 있는 일도 늘어나고,
@@ -656,7 +658,7 @@ AI를 활용하면서 업무가 편리해졌지만,
 **여러분이 우리 팀의 자랑입니다.**
 (한 박자 쉬고, 미소를 지으며 힘 있게)
 
-**올 한 해, 정말 정말 수고 많으셨습니다.**
+**올 한 해, ^^정말 정말^^ 수고 많으셨습니다.**
 ===
 **여러분, 메리 크리스마스!**
 
@@ -686,7 +688,7 @@ AI를 활용하면서 업무가 편리해졌지만,
   sections.forEach(function(s,i){s.end=(i+1<sections.length?sections[i+1].start:cards.length)-1});
 
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-  function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+  function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\^(.+?)\^\^/g,'<em class="ov">$1</em>')}
 
   function render(card){
     var html='', lines=card.text.split('\n'), inBold=false;
@@ -704,7 +706,7 @@ AI를 활용하면서 업무가 편리해졌지만,
       if(inBold){whole=true; if(t.endsWith('**')){t=t.slice(0,-2);inBold=false}}
       else if(t.startsWith('**') && t.indexOf('**',2)===-1){whole=true;inBold=true;t=t.slice(2)}
       else if(t.startsWith('**') && t.endsWith('**') && t.indexOf('**',2)===t.length-2){whole=true;t=t.slice(2,-2)}
-      html+= whole ? '<div class="ln hl">'+esc(t)+'</div>' : '<div class="ln">'+inline(t)+'</div>';
+      html+= whole ? '<div class="ln hl">'+inline(t)+'</div>' : '<div class="ln">'+inline(t)+'</div>';
     });
     return html;
   }
@@ -712,7 +714,7 @@ AI를 활용하면서 업무가 편리해졌지만,
     var ls=card.text.split('\n').map(function(l){return l.trim()})
       .map(function(l){return l.charAt(0)==='>'?l.slice(1).replace('|',':'):l})
       .filter(function(l){return l && l.charAt(0)!=='@' && !/^\(.*\)$/.test(l) && !/^\[.*\]$/.test(l)});
-    return ls.slice(0,3).join('\n').replace(/\*\*/g,'');
+    return ls.slice(0,3).join('\n').replace(/\*\*|\^\^/g,'');
   }
 
   var $=function(id){return document.getElementById(id)};
