@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0d10">
+<meta name="robots" content="noindex">
+<title>노트북 넘기기 담당</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="링키지랩">
+<meta property="og:title" content="송년회 노트북 넘기기 담당">
+<meta property="og:description" content="연결의 시작, 제이미 발표에 맞춰 화면 넘기는 순서">
+<meta property="og:url" content="https://linkagelab-edu.pages.dev/yearend/op/">
+<meta property="og:image" content="https://linkagelab-edu.pages.dev/yearend/og-xmas.png?v=1">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary">
+<style>
+@font-face{font-family:"KBS";src:url(../fonts/kbs-regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"KBS";src:url(../fonts/kbs-bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"KBS";src:url(../fonts/kbs-extrabold.woff2) format("woff2");font-weight:800 900}
+:root{--bg:#0b0d10;--card:#15181d;--ink:#f3efe6;--dim:#8a8f98;--line:#262a31;--gold:#f2c460;--ok:#7fd3c4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:"KBS","Apple SD Gothic Neo",sans-serif;word-break:keep-all;
+  padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 2px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.top h1{font-size:19px;font-weight:800;flex:1}
+.top .n{font-size:17px;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+.top button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--dim);font:700 14px "KBS",sans-serif;padding:8px 10px;border-radius:10px}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.howto{font-size:15px;line-height:1.6;color:var(--dim);background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0 18px}
+.howto b{color:var(--ink)}
+.step{background:var(--card);border:2px solid transparent;border-radius:18px;padding:16px;margin-bottom:14px;transition:opacity .3s,border-color .3s}
+.step.now{border-color:var(--gold)}
+.step.done{opacity:.35}
+.head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.no{font-size:28px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.sec{font-size:14px;color:var(--dim);font-weight:700}
+.lab{font-size:13px;color:var(--dim);font-weight:700;margin-bottom:6px}
+.q1{font-size:18px;line-height:1.5;color:var(--dim)}
+.q2{font-size:23px;line-height:1.45;font-weight:800;margin-top:2px;color:var(--gold)}
+.go{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+.key{background:var(--gold);color:var(--bg);font-weight:900;font-size:20px;border-radius:12px;padding:8px 16px;white-space:nowrap}
+.go span{font-size:15px;color:var(--dim)}
+.shot{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+.t{font-size:15px;font-weight:700;margin-top:8px}
+.done-btn{appearance:none;width:100%;margin-top:14px;border:0;border-radius:14px;background:#262a31;color:var(--ink);font:800 19px "KBS",sans-serif;padding:16px}
+.step.now .done-btn{background:var(--gold);color:var(--bg)}
+.step.done .done-btn{background:transparent;border:1px solid var(--line);color:var(--ok)}
+.end{text-align:center;font-size:20px;font-weight:800;color:var(--gold);padding:30px 0}
+</style>
+</head>
+<body>
+<div class="top"><h1>노트북 넘기기 담당</h1><div class="n" id="n"></div><button id="reset">처음부터</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="howto">
+<b>제이미가 금색 문장을 말하고 끝나면</b><br>
+노트북에서 <b>Enter</b>를 한 번 눌러 주세요.<br>
+누른 뒤 아래 <b>넘겼어요</b>를 누르면 다음 순서가 위로 올라와요.<br>
+화면이 사진과 다르면 제이미에게 눈짓으로 알려 주세요.
+</div>
+<div id="list"></div>
+<div class="end">끝! 고마워요</div>
+<script>
+var S=[{"sec": "01 오프닝", "q": ["시간이 정말 눈 깜짝할 사이에 지나간 것 같아요~", "저만 그렇게 느끼는 건 아니겠죠?"], "img": "s02", "t": "02 우리의 1년 (숫자가 하나씩 나와요)"}, {"sec": "02 2026년 우리의 성과", "q": ["이렇게 우리가 할 수 있는 일이 하나씩 늘어나면서,", "더 넓은 분야에서 일할 수 있게 되었습니다."], "img": "s03", "t": "03 AI로 아이디어를 현실로! (그림과 안내문)"}, {"sec": "03 AI로 달라진 우리의 업무", "q": ["이런 디자인을 AI로 만들어서", "실제 업무에 잘 활용해 보았습니다."], "img": "s04", "t": "일을 도와주는 웹"}, {"sec": "03 AI로 달라진 우리의 업무", "q": ["백오피스로 돌아오면", "잊지 말고 꼭 기록해 주시기 바랍니다~"], "img": "s05", "t": "데이터를 관리하는 웹"}, {"sec": "03 AI로 달라진 우리의 업무", "q": ["우리의 일하는 방식도", "조금씩 달라지고 있습니다."], "img": "s06", "t": "04 일을 더 잘할 수 있도록 (마음톡톡)"}, {"sec": "04 스낵파트의 성장", "q": ["일하면서 어려웠던 점이나 하고 싶었던 이야기들을", "산책하면서 조금 더 편하게 나눌 수 있었던 것 같아요~"], "img": "s07", "t": "개별 맞춤 업무표"}, {"sec": "04 스낵파트의 성장", "q": ["스스로 일을 해보면서", "책임감도 조금 더 생기셨을 것 같아요."], "img": "s08", "t": "리커버리데이 교육 칠판"}, {"sec": "04 스낵파트의 성장", "q": ["교육 스탭과 사업운영유닛 스탭분들께", "감사의 박수를 부탁드립니다~"], "img": "s09", "t": "05 식물도 우리도 성장했어요"}, {"sec": "05 가든관리의 성장", "q": ["이건 올리버가 식물에 생긴 병이나 벌레를 관리하고,", "작업을 완료했다는 내용인데요."], "img": "s10", "t": "현장 기록 캡처"}, {"sec": "05 가든관리의 성장", "q": ["어떤 문제가 있었는지,", "또 어떻게 해결했는지 빠르게 확인할 수 있습니다."], "img": "s11", "t": "공부하며 관리해요"}, {"sec": "05 가든관리의 성장", "q": ["식물을 관리하는 전문가가 되기 위해", "꾸준히 배우고 있습니다."], "img": "s12", "t": "06 할 수 있는 일이 늘어났어요"}, {"sec": "06 총무지원의 첫 번째 생일", "q": ["잘 모르는 크루들도 계실 텐데요.", "잠깐 보여드릴게요~"], "img": "ga-it", "t": "총무지원 사진 (자동으로 넘어가요)"}, {"sec": "06 총무지원의 첫 번째 생일", "q": ["이렇게 총무지원에서는", "다양한 분야의 업무를 수행하고 있습니다."], "img": "s14", "t": "07 일터 밖에서도 우리는 한 팀!"}, {"sec": "07 2026년 우리의 즐거웠던 순간들", "q": ["이렇게 즐거운 추억도 많이 만들었던", "한 해였습니다."], "img": "s15", "t": "08 회사는 이런 목표를 가지고 있어요"}, {"sec": "09 2027년, 우리가 실천할 네 가지 약속", "q": ["어렵지 않습니다.", "네 가지만 기억해 주세요~"], "img": "s16", "t": "09 네 가지 약속"}, {"sec": "10 클로징", "q": ["내년에도 새로운 경험을 쌓으면서", "같이 성장했으면 좋겠습니다."], "img": "s17", "t": "10 마지막 장"}];
+var cur=+(localStorage.getItem('op-cur')||0);
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var list=document.getElementById('list');
+list.innerHTML=S.map(function(s,i){
+  return '<div class="step" id="st'+i+'"><div class="head"><div class="no">'+(i+1)+'</div><div class="sec">'+esc(s.sec)+'</div></div>'
+   +'<div class="lab">제이미가 이렇게 말하면</div>'
+   +(s.q.length>1?'<div class="q1">'+esc(s.q[0])+'</div>':'')
+   +'<div class="q2">“'+esc(s.q[s.q.length-1])+'”</div>'
+   +'<div class="go"><div class="key">Enter 한 번</div><span>넘기면 나오는 화면</span></div>'
+   +'<img class="shot" src="../cue/img/'+s.img+'.jpg" alt="" loading="lazy"><div class="t">'+esc(s.t)+'</div>'
+   +'<button class="done-btn" data-i="'+i+'"></button></div>';
+}).join('');
+function draw(scroll){
+  S.forEach(function(s,i){var el=document.getElementById('st'+i);
+    el.classList.toggle('done',i<cur); el.classList.toggle('now',i===cur);
+    el.querySelector('.done-btn').textContent=i<cur?'✓ 넘겼어요 (다시 누르면 되돌리기)':'넘겼어요';});
+  document.getElementById('n').textContent=Math.min(cur+1,S.length)+' / '+S.length;
+  document.getElementById('bar').style.width=(cur/S.length*100)+'%';
+  localStorage.setItem('op-cur',cur);
+  if(scroll){var el=document.getElementById('st'+cur)||document.querySelector('.end');
+    var y=el.getBoundingClientRect().top+window.scrollY-80; window.scrollTo({top:y,behavior:'smooth'});}
+}
+list.addEventListener('click',function(e){var b=e.target.closest('.done-btn'); if(!b) return; var i=+b.dataset.i;
+  cur = i<cur ? i : i+1; draw(true);});
+document.getElementById('reset').onclick=function(){if(confirm('처음부터 다시 할까요?')){cur=0;draw(true)}};
+draw(cur>0);
+var lock=null;function wake(){if('wakeLock' in navigator&&!lock){navigator.wakeLock.request('screen').then(function(l){lock=l;l.onrelease=function(){lock=null}}).catch(function(){})}}
+document.addEventListener('click',wake);document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
+</script>
+</body>
+</html>

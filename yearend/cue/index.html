@@ -124,6 +124,7 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 .ov{font-style:normal;font-weight:900;color:var(--ov);text-decoration:underline wavy;text-decoration-thickness:2px;text-underline-offset:.18em}
 .turn{align-self:flex-end;display:flex;align-items:center;gap:.4em;margin-top:.35em;background:var(--gold);color:var(--bg);
   border-radius:999px;padding:.22em .45em .22em .9em;font-size:calc(var(--fs) * .6);font-weight:900;box-shadow:0 0 0 4px rgba(242,196,96,.18)}
+.turn.up{margin-top:calc(var(--fs) * -1.25);margin-bottom:.2em}
 .turn b{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:999px;background:var(--bg);color:var(--gold);font-size:.9em;padding:0 .35em}
 .timer{font-size:17px;color:var(--dim);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:8px;cursor:pointer;min-width:52px;text-align:center}
 .timer.run{color:var(--ink)}
@@ -221,6 +222,7 @@ body.fm .count3.on{display:flex;position:fixed;inset:0;align-items:center;justif
 (크루들을 바라보며)
 시간이 정말 눈 깜짝할 사이에 지나간 것 같아요~
 저만 그렇게 느끼는 건 아니겠죠?
+=>~
 그런데 지난 1년을 돌아보니,
 우리가 한 땀 한 땀 노력한 것들이 모여
 참 좋은 성과를 만들어 냈더라고요.
@@ -721,6 +723,7 @@ AI를 활용하면서 업무가 편리해졌지만,
       if(!t){html+='<div class="gap"></div>';return}
       if(/^\(.*\)$/.test(t)){html+='<div class="cue">'+esc(t.slice(1,-1))+'</div>';return}
       if(t.slice(0,2)==='@@') return;
+      if(t==='=>~'){html+='<div class="turn up"><span>노트북 넘기기</span><b>▶</b></div>';return}
       if(t==='=>'||t==='=>|'){html+='<div class="turn"><span>노트북 넘기기</span><b>'+(t==='=>|'?'▶|':'▶')+'</b></div>';return}
       if(t.charAt(0)==='@'){html+='<div class="shot"><img src="img/'+t.slice(1)+'.jpg" alt=""><span>이 화면</span></div>';return}
       if(t.charAt(0)==='>'){var p=t.slice(1).split('|');html+='<div class="tip"><div class="tk">'+esc(p[0].trim())+'</div><div class="tv">'+inline((p[1]||'').trim())+'</div></div>';return}
