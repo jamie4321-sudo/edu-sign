@@ -883,6 +883,62 @@ html[data-theme=light] #contact.dim blockquote .w{color:#C8C8C2!important}
 html[data-theme=light] body.presenting #history-2026 .wrap{box-shadow:0 40px 120px rgba(0,0,0,.18)}
 html[data-theme=light] .yr.now{background:var(--bg-2)}
 
+/* 조경 직무 자세히 */
+.ga-lead{max-width:760px}
+.ga-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
+.ga-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ga-nums > div{background:var(--soft);border-radius:18px;padding:16px}
+.ga-nums b{display:block;font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ga-nums b small{font-size:.5em;margin-left:2px;color:var(--accent-t)}
+.ga-nums span{display:block;font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.4}
+.ga-h{font-size:17px;font-weight:900;letter-spacing:-.02em;margin:22px 0 10px}
+.ga-zones{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ga-zones li{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.ga-zones b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.ga-pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ga-pics .photo{border-radius:16px;aspect-ratio:4/3}
+.ga-pics .photo.main{grid-column:1/-1}
+.ga-flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:30px}
+.ga-flow li{background:var(--soft);border-radius:18px;padding:16px 18px}
+.ga-flow li.pt{background:var(--accent);color:#0B0B0C}
+.ga-flow i{display:block;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent-t)}
+.ga-flow li.pt i{color:#2A2A2E}
+.ga-flow b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+.ga-flow span{display:block;font-size:13.5px;margin-top:4px;color:var(--ink-2);line-height:1.45}
+.ga-flow li.pt span{color:#1D1D1F}
+.ga-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.ga-acts{display:flex;flex-direction:column;gap:8px}
+.ga-acts > div{background:var(--soft);border-radius:16px;padding:14px 16px}
+.ga-acts b{display:block;font-size:16.5px;font-weight:900}
+.ga-acts span{display:block;font-size:14px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+.ga-grow .ga-h{margin-top:0}
+.ga-grow ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ga-grow li{font-size:15px;color:var(--ink-2);padding-left:16px;position:relative}
+.ga-grow li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.ga-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.ga-strip .photo{border-radius:12px;aspect-ratio:1/1}
+@media (max-width:960px){.ga-grid,.ga-two{grid-template-columns:1fr}.ga-nums{grid-template-columns:1fr 1fr}.ga-flow{grid-template-columns:1fr}.ga-zones{grid-template-columns:1fr}.ga-strip{grid-template-columns:1fr 1fr}}
+
+/* 직무 자세히 팝업 */
+.bz-more{margin-top:16px;min-height:46px}
+dialog.jp{position:fixed;inset:0;margin:auto;width:min(1560px,calc(100vw - 32px));height:calc(100vh - 32px);max-width:none;max-height:none;padding:0;border:0;border-radius:24px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+dialog.jp::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+dialog.jp[open]{animation:jpIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes jpIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.jp-box{display:flex;flex-direction:column;height:100%}
+.jp-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(20px,3.5vw,48px);border-bottom:1.5px solid var(--line)}
+.jp-head h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:900;letter-spacing:-.04em;line-height:1.15;margin-top:2px}
+.jp-x{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-2);background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.jp-x:hover{border-color:var(--ink-3)}
+.jp-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px clamp(20px,3.5vw,48px) 48px}
+.jp-h{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:900;letter-spacing:-.03em}
+.jp-h2{margin-top:44px;padding-top:36px;border-top:1.5px solid var(--line)}
+.jp-lead{color:var(--ink-2);margin-top:8px;max-width:760px}
+.jp .ga-grid{margin-top:22px}
+.jp .ga-flow{margin-top:18px}
+@media (prefers-reduced-motion: reduce){dialog.jp[open]{animation:none}}
+@media (max-width:640px){dialog.jp{width:100vw;height:100vh;border-radius:0}}
+
 </style>
 </head>
 <body>
@@ -1024,7 +1080,7 @@ html[data-theme=light] .yr.now{background:var(--bg-2)}
     </div>
     <div class="panes">
       <div class="tp" id="p-snack" role="tabpanel" aria-labelledby="t-snack"><div class="bz-grid"><div class="bz-pics"><div class="photo main"><img src="img/snack-fill.jpg" width="1062" height="680" alt="간식 진열대를 채우는 크루" loading="lazy"></div><div class="photo"><img src="img/snack-fridge.jpg" width="1058" height="680" alt="음료 냉장고를 정리하는 크루" loading="lazy"></div><div class="photo"><img src="../linkagelab/img/bev-crew.jpg" width="1280" height="1570" alt="음료 쇼케이스에 간식을 진열하는 크루" loading="lazy" style="object-position:50% 30%"></div></div><div class="bz-text"><span class="bz-en">SNACK</span><h3>스낵큐레이션</h3><p class="bz-lead">카카오 크루들의 간식 공간을 발달장애인 크루와 함께 관리하고 운영해요.</p><div class="bz-meta"><span>근무지 카카오</span><span>크루 25명 (장애 14명)</span></div><div class="bz-cols"><div><h4>운영 방식</h4><ul><li><b>버디 제도</b>비장애 크루가 1~2명을 전담해 정기 면담으로 성장을 도와요</li><li><b>로테이션</b>두 달 주기로 구역을 바꿔가며 업무를 고루 익혀요</li><li><b>품질매니징</b>진열, 위생, 설비 상태를 살펴 서비스 품질을 지켜요</li></ul></div><div><h4>역할</h4><ul><li>간식 공간 진열과 신선 재고 관리</li><li>냉장고, 커피머신, 제빙기 설비 점검</li><li>백오피스 발주와 재고 관리</li><li>스낵 이벤트 준비</li></ul></div></div></div></div></div>
-      <div class="tp" id="p-garden" role="tabpanel" aria-labelledby="t-garden"><div class="bz-grid"><div class="bz-pics"><div class="photo main"><img src="img/garden-water.jpg" width="1062" height="680" alt="사내 정원에 물을 주는 크루" loading="lazy"></div><div class="photo"><img src="img/garden-team.jpg" width="875" height="1400" alt="식물 상태를 함께 살피는 크루들" loading="lazy" style="object-position:50% 45%"></div><div class="photo"><img src="img/garden-high.jpg" width="1062" height="680" alt="높은 곳의 식물을 관리하는 크루" loading="lazy"></div></div><div class="bz-text"><span class="bz-en">GARDEN</span><h3>사내조경</h3><p class="bz-lead">공간 특성과 계절 변화를 고려한 맞춤 조경관리로 건강하고 친환경적인 오피스를 만들어요.</p><div class="bz-meta"><span>근무지 카카오, 카카오모빌리티, 카카오게임즈</span><span>크루 6명 (장애 5명)</span></div><div class="bz-cols"><div><h4>운영 방식</h4><ul><li><b>정해진 일정</b>관리구역별 일정과 방법에 맞춰 꾸준히 돌봐요</li><li><b>관찰과 공유</b>잎과 흙의 작은 변화도 바로 동료에게 알려요</li><li><b>안전 먼저</b>가위, 삽 같은 도구를 바르게 쓰고 안전 규칙을 지켜요</li></ul></div><div><h4>역할</h4><ul><li>물 주기와 가지 다듬기</li><li>새 식물 심기와 교체</li><li>벌레와 병 관리</li><li>어린이집 텃밭 가꾸기</li></ul></div></div></div></div></div>
+      <div class="tp" id="p-garden" role="tabpanel" aria-labelledby="t-garden"><div class="bz-grid"><div class="bz-pics"><div class="photo main"><img src="img/garden-water.jpg" width="1062" height="680" alt="사내 정원에 물을 주는 크루" loading="lazy"></div><div class="photo"><img src="img/garden-team.jpg" width="875" height="1400" alt="식물 상태를 함께 살피는 크루들" loading="lazy" style="object-position:50% 45%"></div><div class="photo"><img src="img/garden-high.jpg" width="1062" height="680" alt="높은 곳의 식물을 관리하는 크루" loading="lazy"></div></div><div class="bz-text"><span class="bz-en">GARDEN</span><h3>사내조경</h3><p class="bz-lead">공간 특성과 계절 변화를 고려한 맞춤 조경관리로 건강하고 친환경적인 오피스를 만들어요.</p><div class="bz-meta"><span>근무지 카카오, 카카오모빌리티, 카카오게임즈</span><span>크루 6명 (장애 5명)</span></div><div class="bz-cols"><div><h4>운영 방식</h4><ul><li><b>정해진 일정</b>관리구역별 일정과 방법에 맞춰 꾸준히 돌봐요</li><li><b>관찰과 공유</b>잎과 흙의 작은 변화도 바로 동료에게 알려요</li><li><b>안전 먼저</b>가위, 삽 같은 도구를 바르게 쓰고 안전 규칙을 지켜요</li></ul></div><div><h4>역할</h4><ul><li>물 주기와 가지 다듬기</li><li>새 식물 심기와 교체</li><li>벌레와 병 관리</li><li>어린이집 텃밭 가꾸기</li></ul></div></div><button type="button" class="btn line bz-more" data-jp="jp-garden" aria-haspopup="dialog">조경 직무 자세히 보기 <span class="ar" aria-hidden="true">→</span></button></div></div></div>
       <div class="tp" id="p-cafe" role="tabpanel" aria-labelledby="t-cafe"><div class="bz-grid"><div class="bz-pics"><div class="photo main"><img src="img/cafe-barista.jpg" width="1400" height="610" alt="사내 카페에서 음료를 만드는 크루" loading="lazy"></div><div class="photo"><img src="img/cafe-team.jpg" width="1062" height="680" alt="카페 앞에서 함께 웃는 카페사업팀 크루들" loading="lazy"></div><div class="photo"><img src="img/cafe-machine.jpg" width="1062" height="680" alt="커피머신을 다루는 크루" loading="lazy"></div></div><div class="bz-text"><span class="bz-en">CAFE</span><h3>카페</h3><p class="bz-lead">장애, 비장애 크루가 협업해 카카오 공동체 크루에게 맛있는 커피와 음료를 전해요.</p><div class="bz-meta"><span>카페 7곳</span><span>근무지 카카오, 카카오페이, 카카오모빌리티, 카카오게임즈, 케이앤웍스</span><span>크루 67명 (장애 44명)</span></div><div class="bz-cols"><div><h4>운영 방식</h4><ul><li><b>든든한 동료</b>장애인직업생활상담원 자격을 갖춘 비장애 크루가 적응과 성장을 도와요</li><li><b>단계별 교육</b>쉬운 링키지랩 매뉴얼로 차근차근 난이도를 높여요</li><li><b>맞춤 배치</b>강점과 속도에 맞춰 근무 시간대를 정해요</li></ul></div><div><h4>역할</h4><ul><li>음료 제조와 매장 운영</li><li>위생과 청결 관리</li><li>시즌 메뉴 콘테스트, 라떼아트 클래스</li></ul></div></div></div></div></div>
       <div class="tp" id="p-office" role="tabpanel" aria-labelledby="t-office"><div class="bz-grid"><div class="bz-pics"><div class="photo main"><img src="img/office-pc.jpg" width="1062" height="680" alt="PC를 설치하는 총무지원 크루" loading="lazy"></div><div class="photo"><img src="img/office-desk.jpg" width="1058" height="680" alt="사무실 비품을 정리하는 크루" loading="lazy"></div><div class="photo"><img src="img/office-room.jpg" width="1062" height="680" alt="정리된 사무 공간" loading="lazy"></div></div><div class="bz-text"><span class="bz-en">OFFICE</span><h3>총무지원</h3><p class="bz-lead">컴퓨터를 설치하고 회사 물건과 우편물을 관리해 모두가 편하게 일하도록 도와요.</p><div class="bz-meta"><span>근무지 카카오VX</span><span>크루 3명 (장애 2명)</span></div><div class="bz-cols"><div><h4>운영 방식</h4><ul><li><b>정확하게</b>정해진 순서에 따라 꼼꼼하게 관리해요</li><li><b>먼저 공유</b>부탁받은 일과 진행 상황을 동료에게 알려요</li><li><b>보안 지키기</b>회사 물건과 정보를 소중하게 다뤄요</li></ul></div><div><h4>역할</h4><ul><li>회사 물건 목록 관리</li><li>모니터, PC 연결과 설치</li><li>우편과 택배 분류, 전달</li><li>사무실 관리와 자료 정리</li></ul></div></div></div></div></div>
       <div class="tp" id="p-health" role="tabpanel" aria-labelledby="t-health"><div class="bz-grid"><div class="bz-pics"><div class="photo main"><img src="img/healthkeeper.jpg" width="1400" height="610" alt="헬스키퍼 서비스를 제공하는 시각장애인 크루" loading="lazy"></div><div class="photo"><img src="img/healthkeeper-small.jpg" width="592" height="360" alt="헬스키퍼 서비스 현장" loading="lazy"></div></div><div class="bz-text"><span class="bz-en">HEALTH KEEPER</span><h3>헬스키퍼</h3><p class="bz-lead">국가 공인 시각장애인 안마사가 오래 앉아 일하는 크루를 위한 헬스키퍼 서비스를 제공해요.</p><div class="bz-meta"><span>2016년부터 운영</span><span>크루 13명 (모두 시각장애 크루)</span></div><div class="bz-cols"><div><h4>운영 방식</h4><ul><li><b>전문 자격</b>국가 공인 안마사 자격을 갖춘 시각장애인 크루가 일해요</li><li><b>링키지랩의 시작</b>2016년 회사 설립과 함께 시작한 사업이에요</li></ul></div><div><h4>역할</h4><ul><li>크루 대상 헬스키퍼 서비스</li><li>오래 일하는 크루의 피로 회복과 건강 관리 지원</li></ul></div></div></div></div></div>
@@ -1183,6 +1239,76 @@ html[data-theme=light] .yr.now{background:var(--bg-2)}
 <div class="ph-hint" id="phHint">클릭, Enter, → 다음&nbsp;&nbsp;|&nbsp;&nbsp;Backspace, ← 이전</div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><button class="lb-close" type="button" aria-label="닫기">×</button><img alt=""></div>
 
+
+<!-- 직무 자세히 팝업: 사내조경 -->
+<dialog class="jp" id="jp-garden" aria-labelledby="jp-garden-t">
+  <div class="jp-box">
+    <div class="jp-head">
+      <div><span class="bz-en">GARDEN</span><h2 id="jp-garden-t">사내조경 직무 자세히</h2></div>
+      <button type="button" class="jp-x" aria-label="닫기">닫기 <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="jp-body">
+      <h3 class="jp-h">판교아지트 조경, 이렇게 관리해요</h3>
+      <p class="jp-lead">공간마다 다른 빛, 물, 공조 환경을 이해하고 식물이 건강하게 자랄 수 있는 조건을 꾸준히 관리합니다.</p>
+      <div class="ga-grid">
+        <div>
+          <div class="ga-nums">
+            <div><b>93.95<small>점</small></b><span>2026 상반기 조경 SLA 평가</span></div>
+            <div><b>99<small>%</small></b><span>식물 이슈 처리율 (118건 중 117건)</span></div>
+            <div><b>89<small>%</small></b><span>요청 전에 먼저 찾아낸 이슈</span></div>
+            <div><b>0<small>건</small></b><span>안전사고 (안전교육 15회)</span></div>
+          </div>
+          <h4 class="ga-h">6가지 관리 구역</h4>
+          <ul class="ga-zones">
+            <li><b>외부조경</b>4, 5, 9, 15층 테라스. 비가 닿지 않는 곳은 직접 물 주기</li>
+            <li><b>전용부</b>5~14층 오피스 플랜트박스. 근무 시간 전 방제, 박스별 이력 관리</li>
+            <li><b>공용부</b>1~3층 로비. 물 넘침과 호스 동선까지 안전 관리</li>
+            <li><b>1층 실내정원</b>아지트의 첫인상. 병해충 위치와 정도를 기록</li>
+            <li><b>2층 아지뜰</b>어린이집 체험 정원. 약 2개월 주기 교체, 아동 안전 우선</li>
+            <li><b>B1 춘식도락</b>식당 관엽식물. 점심시간 전후 관리, 위생 최우선</li>
+          </ul>
+        </div>
+        <div class="ga-pics">
+          <div class="photo main"><img src="img/ga-indoor.jpg" width="1339" height="1000" alt="실내정원에 물을 주는 가드너" loading="lazy"></div>
+          <div class="photo"><img src="img/ga-terrace.jpg" width="622" height="572" alt="외부 테라스 화단을 살피는 가드너 두 명" loading="lazy"></div>
+          <div class="photo"><img src="img/ga-kids.jpg" width="689" height="388" alt="어린이집 아지뜰 체험 정원을 보는 아이들" loading="lazy"></div>
+        </div>
+      </div>
+
+      <h3 class="jp-h jp-h2">전문 가드너로 일하는 방식</h3>
+      <ol class="ga-flow">
+        <li><i>01</i><b>발견</b><span>정기 점검과 요청으로 문제 위치 확인</span></li>
+        <li><i>02</i><b>진단</b><span>빛, 수분, 병해충, 시설 원인 구분</span></li>
+        <li><i>03</i><b>조치</b><span>관리 조정, 보식, 방제, 시설 협의</span></li>
+        <li><i>04</i><b>확인</b><span>조치 후 상태를 다시 점검</span></li>
+        <li class="pt"><i>05</i><b>예방</b><span>반복 여부를 보고 점검 기준에 반영</span></li>
+      </ol>
+      <div class="ga-two">
+        <div class="ga-acts">
+          <div><b>관수</b><span>연휴 전 물 양을 조정하고, 여름 외부 화단은 주 2회로 늘려요</span></div>
+          <div><b>병해충</b><span>발생 구역을 기록하고, 반복되면 약품을 바꿔 다시 방제해요</span></div>
+          <div><b>보식</b><span>회복이 어려운 식물은 교체하고, 뿌리 내림을 계속 확인해요</span></div>
+          <div><b>수형</b><span>업무 동선과 시야를 생각해 가지를 다듬어요</span></div>
+        </div>
+        <div class="ga-grow">
+          <h4 class="ga-h">장애 크루가 전문 가드너로 성장해요</h4>
+          <ul>
+            <li>장애 크루 중심 4인 체계, 구역 담당제로 운영</li>
+            <li>서울시 중증장애인 인턴에서 정규직 전환 1명</li>
+            <li>월간 안전교육, 분기 직무교육 (수형, 방제, 옥외)</li>
+            <li>신구대식물원 벤치마킹, 조경관리 대시보드로 기록 공유</li>
+          </ul>
+          <div class="ga-strip">
+            <div class="photo"><img src="img/ga-prune.jpg" width="666" height="549" alt="야자 잎을 다듬는 가드너" loading="lazy"></div>
+            <div class="photo"><img src="img/ga-spray.jpg" width="575" height="575" alt="플랜트박스를 방제하는 가드너" loading="lazy"></div>
+            <div class="photo"><img src="img/ga-bench.jpg" width="556" height="395" alt="식물원 벤치마킹에서 화분을 심는 크루" loading="lazy"></div>
+            <div class="photo"><img src="img/ga-dashboard.jpg" width="739" height="416" alt="조경관리 대시보드 첫 화면" loading="lazy" style="object-position:0 0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1274,6 +1400,18 @@ html[data-theme=light] .yr.now{background:var(--bg-2)}
     paint();
   })();
 
+  // 직무 자세히 팝업 (버튼으로 열기)
+  document.querySelectorAll('[data-jp]').forEach(function(btn){
+    var d=document.getElementById(btn.dataset.jp);if(!d)return;
+    btn.addEventListener('click',function(){d.showModal();document.body.style.overflow='hidden';d.querySelector('.jp-body').scrollTop=0;});
+  });
+  document.querySelectorAll('dialog.jp').forEach(function(d){
+    function shut(){d.close();}
+    d.querySelector('.jp-x').addEventListener('click',shut);
+    d.addEventListener('click',function(e){if(e.target===d)shut();});
+    d.addEventListener('close',function(){document.body.style.overflow='';});
+  });
+
   // 넘버스 도입 전/후 (이 페이지엔 없음)
   var seg=[].slice.call(document.querySelectorAll('.seg button')),panes=[].slice.call(document.querySelectorAll('.case .pane'));
   var txt={before:['A4 월 약 <span class="hlt">540</span>장','수작업으로 인한 비효율: 한 달 체크리스트 A4 사용량 약 540장'],after:['A4 <span class="hlt">제로화</span>','종이 낭비 제로, 데이터 입력을 통한 신속하고 정확한 재고 파악 가능']};
@@ -1355,12 +1493,12 @@ html[data-theme=light] .yr.now{background:var(--bg-2)}
     addEventListener('scroll',function(){if(popOpen()&&target==null&&!atHist())setPop(false);},{passive:true});
     addEventListener('keydown',function(e){if(e.key==='Escape'&&popOpen())setPop(false);});
     function prev(){if(on&&popOpen()){setPop(false);return;}var i=(target!=null?target:idxNow()),ts=tabAt(i);if(on&&ts&&ts.cur()>0&&scrollY<=stops[i]+12){ts.sel(ts.cur()-1);return;}if(target==null&&scrollY>stops[i]+12){go(i);}else{go(i-1);}}
-    function isUI(el){return el&&el.closest&&el.closest('a,button,input,textarea,select,label,[role="button"],.zoom,.lb,.present-hud,.seg')}
+    function isUI(el){return el&&el.closest&&el.closest('a,button,input,textarea,select,label,[role="button"],.zoom,.lb,.present-hud,.seg,.jp')}
     document.addEventListener('click',function(e){if(!on||e.button!==0||isUI(e.target))return;if(String(getSelection())!=='')return;next();});
     addEventListener('keydown',function(e){
       if(!on||e.altKey||e.ctrlKey||e.metaKey)return;
       var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
-      if(!document.getElementById('lb').hidden)return;
+      if(!document.getElementById('lb').hidden||document.querySelector('dialog.jp[open]'))return;
       var k=e.key;
       if(k==='Enter'&&isUI(e.target))return;
       if(k==='Enter'||k===' '||k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'){e.preventDefault();next();}
