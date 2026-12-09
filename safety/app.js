@@ -70,10 +70,13 @@
     var c = [{ t: "say", who: "D", text: les.d }, { t: "say", who: "P", text: les.p }];
     if (les.v) c.push({ t: "vid", v: les.v });
     if (les.q && les.qf) c.push({ t: "quiz", q: les.q });
+    var ci = 0;
     for (var n = les.pg ? les.pg[0] : 1; les.pg && n <= les.pg[1]; n++) {
-      var T = (window.PAGES && window.PAGES[n] && window.PAGES[n].t) || [{ b: [0, 0, 1, 1], x: "사진과 설명을 잘 보고 따라 해요." }];
-      c.push({ t: "page", n: n, k: -1, T: T });
-      for (var k = 0; k < T.length; k++) c.push({ t: "page", n: n, k: k, T: T });
+      var T = (window.PAGES && window.PAGES[n] && window.PAGES[n].t) || [];
+      for (var k = 0; k < T.length; k++) {
+        var nr = window.NARR && window.NARR[n] && window.NARR[n].p && window.NARR[n].p[k];
+        c.push({ t: "pt", n: n, k: k, ph: T[k].ph || "", s: (nr && nr.s) || T[k].x, g: (nr && nr.g) || "", who: ci % 2 === 0 ? "D" : "P" }); ci++;
+      }
     }
     c.push({ t: "key", text: les.k });
     if (les.q && !les.qf) c.push({ t: "quiz", q: les.q });
@@ -90,6 +93,10 @@
     paint();
     $("nx").focus();
   }
+  function zoomPhoto(src) {
+    var z = document.createElement("div"); z.className = "pzoom"; z.innerHTML = '<img src="' + src + '" alt="사진 크게 보기"><button type="button" class="x">닫기</button>';
+    z.onclick = function () { z.remove(); }; document.body.appendChild(z); z.querySelector("button").focus();
+  }
   function doneMods() { var o = {}; M.forEach(function (_, i) { o[i] = modCount(i) === M[i].lessons.length; }); return o; }
   var modsBefore = null;
   function close() {
@@ -105,59 +112,10 @@
   function cutText(c, les) {
     if (c.t === "say") return c.text;
     if (c.t === "key") return "핵심. " + c.text;
-    if (c.t === "page") return pageSay(c).s;
+    if (c.t === "pt") return c.s;
     if (c.t === "quiz") return c.q.q;
     return "";
   }
-  function pageSay(c) {
-    var nr = (window.NARR && window.NARR[c.n]) || null;
-    if (c.k < 0) { var n = c.T.length; return { s: (nr && nr.o ? nr.o + " " : "") + "중요한 포인트 " + n + "개를 노란 불빛으로 하나씩 짚어 줄게요. 따라와요!", g: "" }; }
-    var p = nr && nr.p && nr.p[c.k];
-    return { s: (p && p.s) || c.T[c.k].x, g: (p && p.g) || "" };
-  }
-  var pos = function (b) { return "left:" + b[0] * 100 + "%;top:" + b[1] * 100 + "%;width:" + b[2] * 100 + "%;height:" + b[3] * 100 + "%"; };
-  function guideHtml(c) {
-    var h = '<div class="cut guide" id="guide" data-n="' + c.n + '"><div class="pbwrap" id="pbwrap"><div class="pz" id="pz"><img id="pbimg" src="pages/p' + pad(c.n) + '.jpg?v=2" alt="매뉴얼 ' + c.n + '쪽">';
-    c.T.forEach(function (t, i) {
-      h += '<div class="idx" data-i="' + i + '" style="' + pos(t.b) + ';--i:' + i + '"><b>' + (i + 1) + '</b></div>';
-      h += '<div class="hl' + (t.m && t.m.length ? " soft" : "") + '" data-i="' + i + '" style="' + pos(t.b) + '"></div>';
-      (t.m || []).forEach(function (m, mi) { h += '<div class="mk" data-i="' + i + '" style="' + pos(m) + ';--d:' + (0.2 + mi * 0.22) + 's"></div>'; });
-    });
-    h += '<div class="beam" id="beam"><i></i><u></u><u></u><u></u></div></div><span class="ptn" id="ptn"></span></div>'
-      + '<div class="coach"><img class="co talk" id="coP" src="' + pick("P", 0).src + '" alt=""></div>'
-      + '<div class="gsay"><div class="bub2" id="bub2"><span class="who" id="who"></span><span id="sayTxt"></span></div></div></div>';
-    return h;
-  }
-  function updateGuide(c, reuse) {
-    var g = $("guide"); if (!g) return;
-    var sy = pageSay(c), pepiSays = c.k % 2 === 0;
-    g.dataset.ov = c.k < 0 ? "1" : "";
-    g.querySelectorAll("[data-i]").forEach(function (e) { var i = +e.dataset.i; e.dataset.s = c.k < 0 ? "off" : i === c.k ? "now" : i < c.k ? "old" : "off"; });
-    $("ptn").innerHTML = c.k >= 0 ? '포인트 ' + (c.k + 1) + ' / ' + c.T.length + (sy.g ? '<em>' + esc(sy.g) + '</em>' : "") : "이 쪽을 먼저 훑어봐요";
-    var who = pick(pepiSays ? "P" : "D", 0), cp = $("coP"); if (cp.getAttribute("src") !== who.src) { cp.src = who.src; cp.alt = pepiSays ? "페피" : "두두"; }
-    var b = $("bub2"); b.classList.toggle("p", pepiSays);
-    $("who").textContent = (pepiSays ? "페피" : "두두") + ", 매뉴얼 " + c.n + "쪽";
-    $("sayTxt").textContent = sy.s; wordsIn($("sayTxt"), 900);
-    b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap");
-  }
-  function layoutGuide(c, reuse) {
-    var wrap = $("pbwrap"), pz = $("pz"), im = $("pbimg"), beam = $("beam"); if (!wrap || !pz || !im || !im.naturalWidth) return;
-    var cw = wrap.clientWidth, ch = wrap.clientHeight, fit = Math.min(cw / im.naturalWidth, ch / im.naturalHeight);
-    var W = Math.floor(im.naturalWidth * fit), H = Math.floor(im.naturalHeight * fit), ox = (cw - W) / 2, oy = (ch - H) / 2;
-    if (pz.style.width !== W + "px") { pz.style.width = W + "px"; pz.style.height = H + "px"; }
-    pz.style.left = ox + "px"; pz.style.top = oy + "px";
-    var sc = 1, tx = 0, ty = 0, t = c.k >= 0 ? c.T[c.k] : null;
-    if (t) {
-      var bw = t.b[2] * W, bh = t.b[3] * H;
-      sc = Math.max(1, Math.min(cw * 0.8 / bw, ch * 0.72 / bh, 2.6));
-      tx = cw / 2 - ox - sc * (t.b[0] + t.b[2] / 2) * W; ty = ch / 2 - oy - sc * (t.b[1] + t.b[3] / 2) * H;
-      var e = 0.012; beam.style.cssText = "left:" + (t.b[0] - e) * 100 + "%;top:" + (t.b[1] - e * 1.4) * 100 + "%;width:" + (t.b[2] + e * 2) * 100 + "%;height:" + (t.b[3] + e * 2.8) * 100 + "%;opacity:1";
-    } else { beam.style.opacity = 0; }
-    pz.classList.toggle("still", !reuse);
-    pz.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")";
-    if (!reuse) { void pz.offsetWidth; pz.classList.remove("still"); }
-  }
-  window.addEventListener("resize", function () { if (S && S.cuts[S.i].t === "page") { var pzz = $("pz"); if (pzz) pzz.classList.add("still"); layoutGuide(S.cuts[S.i], true); } });
 
   function paint() {
     stopSpeak();
@@ -166,7 +124,7 @@
     $("dlgT").textContent = les.t;
     $("cutN").textContent = (S.i + 1) + " / " + n + " 컷";
     $("dots").innerHTML = S.cuts.map(function (_, i) { return '<i class="' + (i < S.i ? "on" : i === S.i ? "now" : "") + '"></i>'; }).join("");
-    var h = "", reuse = c.t === "page" && !!$("guide") && $("guide").dataset.n == c.n;
+    var h = "";
     if (c.t === "say") {
       var D = c.who === "D";
       h = '<div class="cut say-cut' + (D ? "" : " r") + '">' + charTag(pick(c.who, S.i), D ? "두두" : "페피") + '<div class="bub"><span class="who">' + (D ? "두두" : "페피") + '</span>' + esc(c.text) + '</div></div>';
@@ -174,20 +132,24 @@
       h = '<div class="cut vid-cut">' + (c.v === "slot"
         ? '<div class="slot"><div><img src="img/dudu.png" alt=""><b>안내 영상 준비 중이에요</b><small>곧 두두와 페피가 영상으로 알려 줄게요. 다음 컷으로 넘어가요.</small></div></div>'
         : '<video controls playsinline preload="metadata" src="' + esc(c.v) + '"></video><p>두두와 페피의 안내 영상</p>') + '</div>';
-    } else if (c.t === "page") {
-      if (!reuse) h = guideHtml(c);
+    } else if (c.t === "pt") {
+      var PD = c.who === "D", ch = charTag(pick(c.who, S.i), PD ? "두두" : "페피", "pt-ch");
+      var tag = c.g ? '<span class="pt-g">' + esc(c.g) + '</span>' : "";
+      h = c.ph
+        ? '<div class="cut pt-cut"><button type="button" class="pt-ph" id="ptph" aria-label="사진 크게 보기"><img src="photos/' + esc(c.ph) + '" alt="현장 사진"><span class="pt-zh">눌러서 크게 보기</span></button><div class="pt-say">' + ch + '<div class="bub pt-b' + (PD ? "" : " p") + '">' + tag + esc(c.s) + '</div></div></div>'
+        : '<div class="cut pt-cut solo"><div class="pt-say">' + ch + '<div class="bub pt-b' + (PD ? "" : " p") + '">' + tag + esc(c.s) + '</div></div></div>';
     } else if (c.t === "key") {
-      h = '<div class="cut key-cut"><div class="burst">' + charTag(pick(S.i % 2 ? "D" : "P", 1), "") + '<svg class="spk" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l4 12 12 4-12 4-4 12-4-12L4 18l12-4z"/></svg></div><small>핵심!</small><div class="k">' + esc(c.text) + '</div></div>';
+      h = '<div class="cut key-cut"><div class="burst">' + charTag(pick("D", 1), "두두") + '<svg class="spk" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l4 12 12 4-12 4-4 12-4-12L4 18l12-4z"/></svg></div><small>핵심!</small><div class="k">' + esc(c.text) + '</div></div>';
     } else if (c.t === "quiz") {
       h = '<div class="cut quiz-cut">' + charTag(pick("P", 2), "", "qimg") + '<small>퀴즈!</small><div class="qq">' + esc(c.q.q) + '</div><div class="ans">' + c.q.a.map(function (a, i) { return '<button type="button" data-a="' + i + '">' + esc(a) + '</button>'; }).join("") + '</div><div class="fb" id="fb" role="status">' + (S.ok ? "이미 맞힌 퀴즈예요. 다음으로 가요." : "") + '</div></div>';
     } else {
       var nx = nextOf(S.m, S.l);
       h = '<div class="cut end-cut"><span class="stamp">✓</span><h3>' + esc(les.t) + ' 끝!</h3><p>수고했어요. 이 수업을 다 배웠어요.</p>' + (nx ? popcorn("endimg") : '<img class="endimg" src="img/pair-logo.png" alt="">') + '</div>';
     }
-    if (!reuse) { $("stage").innerHTML = h; $("stage").scrollTop = 0; var ce = $("stage").firstElementChild; if (ce && S.dir) ce.classList.add(S.dir > 0 ? "dr" : "dl"); }
-    if (c.t === "end" && !reuse) confetti($("stage"), 30);
-    if (!reuse) $("stage").querySelectorAll(".say-cut .bub, .key-cut .k, .quiz-cut .qq").forEach(function (e) { wordsIn(e, 1100); });
-    if (c.t === "page") { var im = $("pbimg"), go2 = function () { updateGuide(c, reuse); layoutGuide(c, reuse); }; if (im.complete) go2(); else im.onload = go2; }
+    { $("stage").innerHTML = h; $("stage").scrollTop = 0; var ce = $("stage").firstElementChild; if (ce && S.dir) ce.classList.add(S.dir > 0 ? "dr" : "dl"); }
+    if (c.t === "end") confetti($("stage"), 30);
+    $("stage").querySelectorAll(".say-cut .bub, .pt-b, .key-cut .k, .quiz-cut .qq").forEach(function (e) { wordsIn(e, 1100); });
+    if (c.t === "pt" && $("ptph")) $("ptph").onclick = function () { zoomPhoto(this.querySelector("img").src); };
     // 버튼
     var last = S.i === n - 1, nx2 = nextOf(S.m, S.l);
     $("pv").disabled = S.i === 0;
@@ -240,7 +202,7 @@
     var cols = ["#FFD54A", "#E0574A", "#3E8190", "#1F9D6B", "#F6A9A0", "#fff"];
     for (var i = 0; i < (count || 26); i++) {
       var p = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 140 + Math.random() * 260;
-      p.style.cssText = "--x:" + Math.round(Math.cos(a) * d) + "px;--y:" + Math.round(Math.sin(a) * d - 120) + "px;--r:" + Math.round(Math.random() * 720 - 360) + "deg;background:" + cols[i % cols.length] + ";animation-delay:" + (Math.random() * 0.12).toFixed(2) + "s;width:" + (7 + Math.round(Math.random() * 7)) + "px;height:" + (10 + Math.round(Math.random() * 8)) + "px";
+      p.style.cssText = "--x:" + Math.round(Math.cos(a) * d) + "px;--y:" + Math.round(Math.sin(a) * d - 120) + "px;--r:" + Math.round(Math.random() * 120 - 60) + "deg;background:" + cols[i % cols.length] + ";animation-delay:" + (Math.random() * 0.12).toFixed(2) + "s;width:" + (7 + Math.round(Math.random() * 7)) + "px;height:" + (10 + Math.round(Math.random() * 8)) + "px";
       wrap.appendChild(p);
     }
     host.appendChild(wrap); setTimeout(function () { wrap.remove(); }, 1900);
@@ -272,19 +234,36 @@
     b.appendChild(rp); setTimeout(function () { rp.remove(); }, 600);
   });
 
-  var speaking = false;
-  function stopSpeak() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} speaking = false; var b = $("say"); if (b) { b.classList.remove("on"); b.querySelector("span").textContent = "소리로 듣기"; } }
+  /* 소리로 듣기: 두두와 페피 목소리 파일(voice/*.mp3). 파일이 없으면 브라우저 음성으로 */
+  var speaking = false, curAudio = null;
+  function fnv(t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
+  function cutWho(c) { return c.t === "say" ? c.who : c.t === "key" ? "D" : c.t === "quiz" ? "P" : c.t === "pt" ? c.who : "P"; }
+  function clipUrl(c) { var t = cutText(c); return t ? "voice/" + fnv(t) + ".mp3" : ""; }
+  function setSayBtn(on) { var b = $("say"); if (!b) return; b.classList.toggle("on", on); b.querySelector("span").textContent = on ? "멈추기" : "소리로 듣기"; }
+  function stopSpeak() {
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+    speaking = false; setSayBtn(false);
+  }
+  function fallbackSpeak(t) {
+    if (!window.speechSynthesis) { stopSpeak(); return; }
+    var u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.rate = 0.95; u.onend = stopSpeak; speechSynthesis.speak(u);
+  }
   $("say").onclick = function () {
-    if (!window.speechSynthesis || !S) return;
+    if (!S) return;
     if (speaking) { stopSpeak(); return; }
-    var t = cutText(S.cuts[S.i]); if (!t) return;
-    var u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.rate = 0.95; u.onend = stopSpeak;
-    speaking = true; this.classList.add("on"); this.querySelector("span").textContent = "멈추기"; speechSynthesis.speak(u);
+    var c = S.cuts[S.i], t = cutText(c); if (!t) return;
+    speaking = true; setSayBtn(true);
+    var a = new Audio(clipUrl(c)); curAudio = a;
+    a.onended = stopSpeak;
+    a.onerror = function () { if (curAudio === a) { curAudio = null; fallbackSpeak(t); } };
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (curAudio === a) { curAudio = null; fallbackSpeak(t); } });
   };
   $("nx").onclick = next; $("pv").onclick = prev;
   document.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = close; });
   document.addEventListener("keydown", function (e) {
     if ($("dlg").hidden) return;
+    var pzm = document.querySelector(".pzoom"); if (pzm && e.key === "Escape") { pzm.remove(); return; }
     if (e.key === "Escape") { close(); return; }
     if (e.key === "ArrowRight" && !$("nx").disabled) { next(); }
     else if (e.key === "ArrowLeft") { prev(); }
