@@ -347,9 +347,9 @@
   /* ---------------- 스낵큐레이션 교육 · AI 스터디 (js/snack-study.js) ---------------- */
   var SNACK_TOPICS = EduLib.topicsOf ? EduLib.topicsOf("snack") : [];
   function snackSubnav(cur) {
-    var items = [["snack", "스낵 교육 홈"], ["snack/library", "교육 자료실"], ["snack/progress", "이수 현황"]];
+    var items = [["snack", "스낵 교육 홈"], ["manual", "매뉴얼 교육", "manual/"], ["snack/library", "교육 자료실"], ["snack/progress", "이수 현황"]];
     return '<nav class="subnav" aria-label="스낵 교육 메뉴">' + items.map(function (x) {
-      return '<a href="#/' + x[0] + '"' + (x[0] === cur ? ' aria-current="page"' : "") + '>' + x[1] + '</a>';
+      return '<a href="' + (x[2] || "#/" + x[0]) + '"' + (x[0] === cur ? ' aria-current="page"' : "") + '>' + x[1] + '</a>';
     }).join("") + '</nav>';
   }
   function renderSnackHome() {
@@ -359,6 +359,9 @@
       + snackSubnav("snack")
       + '<div class="sec-h"><h3>바로가기</h3></div>'
       + '<div class="quick-grid">'
+        + '<a class="quick" href="manual/"><div class="quick__h">' + IC.book + '<b>스낵큐레이션 매뉴얼 교육</b><span class="pill pill--live">신규</span></div>'
+          + '<p>두두와 페피가 한 컷씩 짚어 주는 운영 매뉴얼 교육이에요. 닉네임으로 입장해서 끝까지 하면 이수가 기록돼요.</p>'
+          + '<div class="chips"><span>8단계</span><span>수업 49개</span><span>안내 영상</span><span>퀴즈</span></div></a>'
         + '<a class="quick" href="#/snack/library"><div class="quick__h">' + IC.book + '<b>교육 자료실</b><span class="pill pill--live">운영 중</span></div>'
           + '<p>AI 스터디 추천 강의 5개와 스낵 교육 자료를 봐요.</p>'
           + '<div class="chips">' + SNACK_TOPICS.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</div></a>'
