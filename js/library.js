@@ -147,7 +147,7 @@
     var last = RD.last; RD = null; if (last && last.focus) last.focus();
   }
   function stepHtml(st, i, n) {
-    return '<div class="rd-ph">' + (st.u ? '<button type="button" class="rd-zoombtn" data-zoom="' + esc(st.u) + '" aria-label="' + (i + 1) + '단계 사진 크게 보기"><img src="' + esc(st.u) + '" alt="' + (i + 1) + '단계 사진"><span class="rd-zoomhint">눌러서 크게 보기</span></button>' : '<span class="rd-noph">' + IC.book + '</span>') + '</div>'
+    return '<div class="rd-ph">' + (st.v ? '<video class="rd-video" controls playsinline preload="metadata"' + (st.u ? ' poster="' + esc(st.u) + '"' : '') + ' src="' + esc(st.v) + '"></video>' : st.u ? '<button type="button" class="rd-zoombtn" data-zoom="' + esc(st.u) + '" aria-label="' + (i + 1) + '단계 사진 크게 보기"><img src="' + esc(st.u) + '" alt="' + (i + 1) + '단계 사진"><span class="rd-zoomhint">눌러서 크게 보기</span></button>' : '<span class="rd-noph">' + IC.book + '</span>') + '</div>'
       + '<div class="rd-tx"><p class="rd-no"><b>' + (i + 1) + '</b> / ' + n + ' 단계</p>'
       + (st.text ? '<p class="rd-text">' + esc(st.text) + '</p>' : "")
       + (st.warn ? '<div class="rd-warn">' + IC.warn + '<div><b>주의</b><p>' + esc(st.warn) + '</p></div></div>' : "")
@@ -269,7 +269,7 @@
     var isNew = !m;
     m = m || { id: Store.newMaterialId(), status: "draft", part: opts.part || "garden", topic: LIST.topic || topicsOf(opts.part)[0], title: "", summary: "", steps: [] };
     if (isNew && preset) m = Object.assign(m, { title: preset.title || "", summary: preset.summary || "", topic: preset.topic || m.topic });
-    var steps = (isNew && preset ? preset.steps || [] : m.steps || []).slice(0, MAX_STEPS).map(function (s) { return { u: s.u || "", p: s.p || "", text: s.text || "", warn: s.warn || "", nu: s.nu || null }; });
+    var steps = (isNew && preset ? preset.steps || [] : m.steps || []).slice(0, MAX_STEPS).map(function (s) { return { u: s.u || "", p: s.p || "", text: s.text || "", warn: s.warn || "", v: s.v || "", nu: s.nu || null }; });
     if (!steps.length) steps.push({ u: "", p: "", text: "", warn: "" });
     ED = { m: m, isNew: isNew, opts: opts, steps: steps, orig: (m.steps || []).map(function (s) { return s.p; }).filter(Boolean), busy: false,
       topic: m.topic || "", title: m.title || "", summary: m.summary || "", fromPdf: isNew && preset ? preset.fromPdf : null,
@@ -290,6 +290,7 @@
     ED.el.querySelectorAll("[data-st]").forEach(function (box) {
       var st = ED.steps[+box.dataset.st]; if (!st) return;
       st.text = box.querySelector(".ed-text").value; st.warn = box.querySelector(".ed-warn").value;
+      var ev = box.querySelector(".ed-video"); if (ev) st.v = ev.value.trim();
     });
   }
   function paintEditor() {
@@ -323,6 +324,7 @@
                 + '<button type="button" class="ed-ic" data-rm="' + i + '" aria-label="' + (i + 1) + '단계 지우기" ' + (n === 1 ? "disabled" : "") + '>' + IC.trash + '</button></div></div>'
               + '<textarea class="ed-text" rows="3" maxlength="300" placeholder="설명 (짧고 쉬운 문장으로) 예: 분무기 통을 비우고 깨끗한 물로 헹궈요">' + esc(st.text) + '</textarea>'
               + '<input class="ed-warn" maxlength="120" placeholder="주의할 점 (없으면 비워 두세요) 예: 약제가 손에 닿지 않게 장갑을 껴요" value="' + esc(st.warn) + '">'
+              + '<input class="ed-video" maxlength="300" placeholder="영상 주소 (없으면 비워 두세요) 예: /videos/aquapocket.mp4" value="' + esc(st.v || "") + '">'
               + '</div></li>';
           }).join("") + '</ol>'
         + (n < MAX_STEPS ? '<button type="button" class="ed-add" id="edAdd">' + IC.plus + '단계 추가 (' + n + ' / ' + MAX_STEPS + ')</button>' : '<p class="ed-full">단계는 ' + MAX_STEPS + '개까지 넣을 수 있어요.</p>')
@@ -336,7 +338,7 @@
       if (pub && !confirm("게시를 내리면 크루에게 안 보이고 임시보관함으로 가요. 내릴까요?")) return;
       save("draft");
     };
-    if (q("#edAdd")) q("#edAdd").onclick = function () { readFields(); e.steps.push({ u: "", p: "", text: "", warn: "" }); paintEditor(); var l = e.el.querySelectorAll(".ed-text"); l[l.length - 1].focus(); };
+    if (q("#edAdd")) q("#edAdd").onclick = function () { readFields(); e.steps.push({ u: "", p: "", text: "", warn: "", v: "" }); paintEditor(); var l = e.el.querySelectorAll(".ed-text"); l[l.length - 1].focus(); };
     e.el.querySelectorAll("[data-rm]").forEach(function (b) { b.onclick = function () { readFields(); var i = +b.dataset.rm, st = e.steps[i];
       if ((st.text || st.u || st.nu) && !confirm((i + 1) + "단계를 지울까요?")) return; e.steps.splice(i, 1); paintEditor(); }; });
     e.el.querySelectorAll("[data-mv]").forEach(function (b) { b.onclick = function () { readFields(); var a = b.dataset.mv.split("|"), i = +a[0], j = i + +a[1];
@@ -383,7 +385,7 @@
   function save(mode) {
     var e = ED; if (!e || e.busy) return; readFields();
     var draft = mode === "draft";
-    var steps = e.steps.filter(function (s) { return s.u || s.nu || s.text.trim() || s.warn.trim(); });
+    var steps = e.steps.filter(function (s) { return s.u || s.nu || s.v || s.text.trim() || s.warn.trim(); });
     if (e.steps.some(function (s) { return s.reading; })) { toast("사진을 줄이는 중이에요. 잠시 후 저장해 주세요."); return; }
     if (draft && !e.title && !e.summary && !steps.length) { toast("조금이라도 써야 임시 보관할 수 있어요"); return; }
     if (!draft && !e.title) { toast("제목을 써 주세요"); e.el.querySelector("#edTitle").focus(); return; }
@@ -411,7 +413,7 @@
     }).then(function (sid) {
       setBusy("저장하는 중…");
       var out = Object.assign({}, e.m, { topic: e.topic, title: e.title, summary: e.summary, needsSign: !!e.sign, signSessionId: e.sign ? (sid || "") : "",
-        steps: steps.map(function (s) { return { u: s.u || "", p: s.p || "", text: s.text.trim(), warn: s.warn.trim() }; }),
+        steps: steps.map(function (s) { var o = { u: s.u || "", p: s.p || "", text: s.text.trim(), warn: s.warn.trim() }; if (s.v) o.v = s.v; return o; }),
         createdBy: e.m.createdBy || (e.opts.by || ""), updatedBy: e.opts.by || "", status: draft ? "draft" : "published" });
       return Store.saveMaterial(out).then(function () {
         var keep = out.steps.map(function (s) { return s.p; });

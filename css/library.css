@@ -122,9 +122,9 @@
 .ed-ic { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: var(--r-sm); cursor: pointer; padding: 0; }
 .ed-ic:hover:not([disabled]) { color: var(--ink); border-color: var(--ink-3); }
 .ed-ic[disabled] { opacity: .35; cursor: default; }
-.ed-text, .ed-warn { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); font: inherit; font-size: 15px; outline: none; }
+.ed-text, .ed-warn, .ed-video { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); font: inherit; font-size: 15px; outline: none; }
 .ed-text { resize: vertical; min-height: 84px; line-height: 1.55; }
-.ed-text:focus, .ed-warn:focus { border-color: var(--accent-text); }
+.ed-text:focus, .ed-warn:focus, .ed-video:focus { border-color: var(--accent-text); }
 .ed-add { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border: 1.5px dashed var(--line); background: transparent; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 700; border-radius: var(--r-lg); cursor: pointer; }
 .ed-add:hover { color: var(--ink); border-color: var(--ink-3); }
 .ed-full { text-align: center; color: var(--ink-3); font-size: 13px; margin: 4px 0 0; }
@@ -321,3 +321,7 @@ a.rd-nav { text-decoration: none; }
   .mk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .mk, .mk-card { animation: none; } .mk-bar.is-wait i { animation: none; width: 100% !important; opacity: .5; } }
+
+/* 영상 단계 */
+.rd-video { width: 100%; height: 100%; max-height: 72vh; object-fit: contain; background: #000; display: block; }
+.ed-video { width: 100%; margin-top: 8px; }
