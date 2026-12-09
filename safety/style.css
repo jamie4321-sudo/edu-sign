@@ -286,3 +286,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 .key-cut .burst img{height:170px;width:auto;max-width:none}
 .hero__c .h2g{height:150px;margin:0 -10px;width:auto;animation:pop-in .7s var(--spring) .2s both}
+
+/* 깔끔하게 한 번에 한 캐릭터 */
+.hello .row{align-items:flex-start}
+.hello .bub{max-width:700px}
+.hello .nm{display:inline-block;margin-right:10px;font-size:14px;font-weight:900;background:var(--ink);color:#fff;border-radius:12px;padding:2px 10px;vertical-align:1px}
+.hero__c .m-pop{height:200px;margin:0}
+.hero__c .h3{height:210px}
+.coach{justify-content:center}
+.coach .co{max-height:78%}
+.mod__c{margin-left:auto}

@@ -31,15 +31,15 @@
         + '<div class="nickrow"><span class="pill">이수 완료 ' + tot + ' / ' + tot + ' 수업</span><button type="button" class="resume" id="myBtn">내 교육 페이지 보기</button><button type="button" class="link" id="again">처음부터 다시 보기</button></div>';
     } else {
       h += '<h1>환영해요, ' + esc(nick) + '님!<br>같이 배워 봐요</h1>'
-        + '<div class="hello"><div class="row"><img src="img/dudu.png" alt="두두"><div class="bub">안녕, 나는 두두야! 오늘부터 우리가 같이 일하는 법을 알려 줄게.</div></div>'
-        + '<div class="row r"><img src="img/pepi.png" alt="페피"><div class="bub">나는 페피! 아래 목차에서 수업을 눌러 보세요. 끝까지 하면 이수 도장이 쾅!</div></div></div>'
+        + '<div class="hello"><div class="row"><div class="bub"><b class="nm">두두</b>안녕, 나는 두두야! 오늘부터 우리가 같이 일하는 법을 알려 줄게.</div></div>'
+        + '<div class="row r"><div class="bub"><b class="nm">페피</b>나는 페피! 아래 목차에서 수업을 눌러 보세요. 끝까지 하면 이수 도장이 쾅!</div></div></div>'
         + '<div class="nickrow"><span class="pill">내 진도 ' + cnt + ' / ' + tot + ' 수업</span><button type="button" class="resume" id="resume">' + (cnt ? "이어서 배우기" : "첫 수업 시작하기") + '</button><button type="button" class="link" id="myBtn">내 교육 페이지</button></div>';
     }
     h += '<div class="nickrow"><span class="pill">닉네임 <b>' + esc(nick) + '</b></span><button type="button" class="link" id="chNick">닉네임 바꾸기</button></div></div>'
-      + (CO.garden ? '<div class="hero__c"><img src="img/pepi-apron.png" alt="" class="h1"><img src="img/pair-logo.png" alt="" class="h2g"><img src="img/dudu-apron.png" alt="" class="h3"></div>' : '<div class="hero__c"><img src="img/pepi-cart.png" alt="" class="h1">' + popcorn("h2") + '<img src="img/dudu.png" alt="" class="h3"></div>');
+      + (CO.garden ? '<div class="hero__c"><img src="img/dudu-apron.png" alt="" class="h3"></div>' : '<div class="hero__c">' + popcorn("h2") + '</div>');
     $("hero").innerHTML = h;
     var ab = $("allbar"); ab.hidden = !(allDone() && !finishedAt);
-    ab.innerHTML = '<div class="allbar__i ok"><img src="img/pepi.png" alt=""><p>와, 모든 수업을 다 배웠어요! 마지막으로 아래 버튼을 눌러 이수를 완료해요.</p><button type="button" id="finish">모두 완료했어요</button></div>';
+    ab.innerHTML = '<div class="allbar__i ok"><p>와, 모든 수업을 다 배웠어요! 마지막으로 아래 버튼을 눌러 이수를 완료해요.</p><button type="button" id="finish">모두 완료했어요</button></div>';
     if ($("resume")) $("resume").onclick = function () { var t = nx || [0, 0]; open(t[0], t[1]); };
     if ($("myBtn")) $("myBtn").onclick = openMy;
     if ($("again")) $("again").onclick = function () { open(0, 0); };
@@ -50,7 +50,7 @@
   function renderList() {
     $("cur").innerHTML = M.map(function (mod, mi) {
       var c = modCount(mi), n = mod.lessons.length;
-      return '<section class="mod' + (c === n ? " got" : "") + '" style="--i:' + mi + '"><div class="mod__h"><div class="mod__n">' + (c === n ? "✓" : mi + 1) + '</div><div><h3>' + esc(mod.t) + '</h3><small>' + esc(mod.s) + '</small></div><img class="mod__i' + (mi % 2 ? " flip" : "") + '" src="' + MODIMG[mi % MODIMG.length] + '" alt=""><span class="mod__c">' + c + " / " + n + '</span></div>'
+      return '<section class="mod' + (c === n ? " got" : "") + '" style="--i:' + mi + '"><div class="mod__h"><div class="mod__n">' + (c === n ? "✓" : mi + 1) + '</div><div><h3>' + esc(mod.t) + '</h3><small>' + esc(mod.s) + '</small></div><span class="mod__c">' + c + " / " + n + '</span></div>'
         + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + c + '"><i style="width:' + Math.round(c / n * 100) + '%"></i></div><div class="les">'
         + mod.lessons.map(function (les, li) {
           var d = done[id(mi, li)];
@@ -118,7 +118,7 @@
       (t.m || []).forEach(function (m, mi) { h += '<div class="mk" data-i="' + i + '" style="' + pos(m) + ';--d:' + (0.2 + mi * 0.22) + 's"></div>'; });
     });
     h += '<div class="beam" id="beam"><i></i></div></div><span class="ptn" id="ptn"></span></div>'
-      + '<div class="coach"><img class="co co--p" id="coP" src="' + pick("P", 0).src + '" alt="페피"><img class="co co--d" id="coD" src="' + pick("D", 0).src + '" alt="두두"></div>'
+      + '<div class="coach"><img class="co talk" id="coP" src="' + pick("P", 0).src + '" alt=""></div>'
       + '<div class="gsay"><div class="bub2" id="bub2"><span class="who" id="who"></span><span id="sayTxt"></span></div></div></div>';
     return h;
   }
@@ -128,7 +128,7 @@
     g.dataset.ov = c.k < 0 ? "1" : "";
     g.querySelectorAll("[data-i]").forEach(function (e) { var i = +e.dataset.i; e.dataset.s = c.k < 0 ? "off" : i === c.k ? "now" : i < c.k ? "old" : "off"; });
     $("ptn").innerHTML = c.k >= 0 ? '포인트 ' + (c.k + 1) + ' / ' + c.T.length + (sy.g ? '<em>' + esc(sy.g) + '</em>' : "") : "이 쪽을 먼저 훑어봐요";
-    $("coP").classList.toggle("talk", pepiSays); $("coD").classList.toggle("talk", !pepiSays);
+    var who = pick(pepiSays ? "P" : "D", 0), cp = $("coP"); if (cp.getAttribute("src") !== who.src) { cp.src = who.src; cp.alt = pepiSays ? "페피" : "두두"; }
     var b = $("bub2"); b.classList.toggle("p", pepiSays);
     $("who").textContent = (pepiSays ? "페피" : "두두") + ", 매뉴얼 " + c.n + "쪽";
     $("sayTxt").textContent = sy.s;
@@ -166,7 +166,7 @@
       h = '<div class="cut say-cut' + (D ? "" : " r") + '">' + charTag(pick(c.who, S.i), D ? "두두" : "페피") + '<div class="bub"><span class="who">' + (D ? "두두" : "페피") + '</span>' + esc(c.text) + '</div></div>';
     } else if (c.t === "vid") {
       h = '<div class="cut vid-cut">' + (c.v === "slot"
-        ? '<div class="slot"><div><img src="img/dudu.png" alt=""> <img src="img/pepi.png" alt=""><b>안내 영상 준비 중이에요</b><small>곧 두두와 페피가 영상으로 알려 줄게요. 다음 컷으로 넘어가요.</small></div></div>'
+        ? '<div class="slot"><div><img src="img/dudu.png" alt=""><b>안내 영상 준비 중이에요</b><small>곧 두두와 페피가 영상으로 알려 줄게요. 다음 컷으로 넘어가요.</small></div></div>'
         : '<video controls playsinline preload="metadata" src="' + esc(c.v) + '"></video><p>두두와 페피의 안내 영상</p>') + '</div>';
     } else if (c.t === "page") {
       if (!reuse) h = guideHtml(c);
