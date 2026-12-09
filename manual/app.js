@@ -37,7 +37,9 @@
     }
     h += '<div class="nickrow"><span class="pill">닉네임 <b>' + esc(nick) + '</b></span><button type="button" class="link" id="chNick">닉네임 바꾸기</button></div></div>'
       + (CO.garden ? '<div class="hero__c"><img src="img/dudu-apron.png" alt="" class="h3"></div>' : '<div class="hero__c">' + popcorn("h2") + '</div>');
+    h += '<div class="floaty" aria-hidden="true">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<i style="--n:' + n + '"></i>'; }).join("") + '</div>';
     $("hero").innerHTML = h;
+    var pt = $("progTxt"); if (pt) { var cc = cnt; pt.innerHTML = "내 진도 <b id=\"cnum\">" + cc + "</b> / " + tot + " 수업"; countUp($("cnum"), cc, 700); }
     var ab = $("allbar"); ab.hidden = !(allDone() && !finishedAt);
     ab.innerHTML = '<div class="allbar__i ok"><p>와, 모든 수업을 다 배웠어요! 마지막으로 아래 버튼을 눌러 이수를 완료해요.</p><button type="button" id="finish">모두 완료했어요</button></div>';
     if ($("resume")) $("resume").onclick = function () { var t = nx || [0, 0]; open(t[0], t[1]); };
@@ -80,6 +82,7 @@
   }
   function open(m, l, opener) {
     var les = M[m].lessons[l];
+    if (!modsBefore) modsBefore = doneMods();
     S = { m: m, l: l, cuts: buildCuts(les), i: 0, opener: opener || (S && S.opener) || null, ok: false };
     S.ok = !!done[id(m, l)];
     $("dlg").hidden = false; document.body.classList.add("lock");
@@ -87,10 +90,13 @@
     paint();
     $("nx").focus();
   }
+  function doneMods() { var o = {}; M.forEach(function (_, i) { o[i] = modCount(i) === M[i].lessons.length; }); return o; }
+  var modsBefore = null;
   function close() {
     stopSpeak(); $("dlg").hidden = true; document.body.classList.remove("lock");
     history.replaceState(null, "", location.pathname + location.search);
     renderList();
+    if (modsBefore) { var nowM = doneMods(); Object.keys(nowM).forEach(function (k) { if (nowM[k] && !modsBefore[k]) { var card = document.querySelectorAll("#cur .mod")[k]; if (card) setTimeout(function () { confetti(card, 40); }, 200); } }); }
     if (S && S.opener && document.body.contains(S.opener)) { var sel = '#cur [data-m="' + S.m + '"][data-l="' + S.l + '"]'; var b = document.querySelector(sel); if (b) b.focus(); }
     S = null;
     var ab = $("allbar"); if (!ab.hidden) { window.scrollTo(0, 0); var f = $("finish"); if (f) f.focus(); }
@@ -111,13 +117,13 @@
   }
   var pos = function (b) { return "left:" + b[0] * 100 + "%;top:" + b[1] * 100 + "%;width:" + b[2] * 100 + "%;height:" + b[3] * 100 + "%"; };
   function guideHtml(c) {
-    var h = '<div class="cut guide" id="guide" data-n="' + c.n + '"><div class="pbwrap" id="pbwrap"><div class="pz" id="pz"><img id="pbimg" src="pages/p' + pad(c.n) + '.jpg" alt="매뉴얼 ' + c.n + '쪽">';
+    var h = '<div class="cut guide" id="guide" data-n="' + c.n + '"><div class="pbwrap" id="pbwrap"><div class="pz" id="pz"><img id="pbimg" src="pages/p' + pad(c.n) + '.jpg?v=2" alt="매뉴얼 ' + c.n + '쪽">';
     c.T.forEach(function (t, i) {
       h += '<div class="idx" data-i="' + i + '" style="' + pos(t.b) + ';--i:' + i + '"><b>' + (i + 1) + '</b></div>';
       h += '<div class="hl' + (t.m && t.m.length ? " soft" : "") + '" data-i="' + i + '" style="' + pos(t.b) + '"></div>';
       (t.m || []).forEach(function (m, mi) { h += '<div class="mk" data-i="' + i + '" style="' + pos(m) + ';--d:' + (0.2 + mi * 0.22) + 's"></div>'; });
     });
-    h += '<div class="beam" id="beam"><i></i></div></div><span class="ptn" id="ptn"></span></div>'
+    h += '<div class="beam" id="beam"><i></i><u></u><u></u><u></u></div></div><span class="ptn" id="ptn"></span></div>'
       + '<div class="coach"><img class="co talk" id="coP" src="' + pick("P", 0).src + '" alt=""></div>'
       + '<div class="gsay"><div class="bub2" id="bub2"><span class="who" id="who"></span><span id="sayTxt"></span></div></div></div>';
     return h;
@@ -131,7 +137,7 @@
     var who = pick(pepiSays ? "P" : "D", 0), cp = $("coP"); if (cp.getAttribute("src") !== who.src) { cp.src = who.src; cp.alt = pepiSays ? "페피" : "두두"; }
     var b = $("bub2"); b.classList.toggle("p", pepiSays);
     $("who").textContent = (pepiSays ? "페피" : "두두") + ", 매뉴얼 " + c.n + "쪽";
-    $("sayTxt").textContent = sy.s;
+    $("sayTxt").textContent = sy.s; wordsIn($("sayTxt"), 900);
     b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap");
   }
   function layoutGuide(c, reuse) {
@@ -180,6 +186,7 @@
     }
     if (!reuse) { $("stage").innerHTML = h; $("stage").scrollTop = 0; var ce = $("stage").firstElementChild; if (ce && S.dir) ce.classList.add(S.dir > 0 ? "dr" : "dl"); }
     if (c.t === "end" && !reuse) confetti($("stage"), 30);
+    if (!reuse) $("stage").querySelectorAll(".say-cut .bub, .key-cut .k, .quiz-cut .qq").forEach(function (e) { wordsIn(e, 1100); });
     if (c.t === "page") { var im = $("pbimg"), go2 = function () { updateGuide(c, reuse); layoutGuide(c, reuse); }; if (im.complete) go2(); else im.onload = go2; }
     // 버튼
     var last = S.i === n - 1, nx2 = nextOf(S.m, S.l);
@@ -238,6 +245,32 @@
     }
     host.appendChild(wrap); setTimeout(function () { wrap.remove(); }, 1900);
   }
+
+  var reduceMo = function () { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  function wordsIn(el, ms) {
+    if (!el || reduceMo()) return;
+    var nodes = []; el.childNodes.forEach(function (n) { if (n.nodeType === 3 && n.textContent.trim()) nodes.push(n); });
+    var total = nodes.reduce(function (a, n) { return a + n.textContent.trim().split(/\s+/).length; }, 0) || 1, step = Math.min(70, (ms || 1100) / total), k = 0;
+    nodes.forEach(function (n) {
+      var f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
+        var sp = document.createElement("span"); sp.className = "w"; sp.textContent = w; sp.style.setProperty("--d", (k++ * step) + "ms"); f.appendChild(sp);
+      });
+      el.replaceChild(f, n);
+    });
+  }
+  function countUp(el, to, ms) {
+    if (!el) return; if (reduceMo() || !to) { el.textContent = to; return; }
+    var t0 = performance.now(); (function f(t) { var p = Math.min(1, (t - t0) / (ms || 700)); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  document.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest && e.target.closest(".b, .resume, .ans button, .allbar__i button, .gate__go"); if (!b || reduceMo()) return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6, rp = document.createElement("span");
+    rp.className = "rip"; rp.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+    b.appendChild(rp); setTimeout(function () { rp.remove(); }, 600);
+  });
 
   var speaking = false;
   function stopSpeak() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} speaking = false; var b = $("say"); if (b) { b.classList.remove("on"); b.querySelector("span").textContent = "소리로 듣기"; } }

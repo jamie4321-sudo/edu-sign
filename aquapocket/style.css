@@ -296,3 +296,44 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .coach{justify-content:center}
 .coach .co{max-height:78%}
 .mod__c{margin-left:auto}
+/* ===== 더 재미있는 모션 ===== */
+.w{display:inline-block;opacity:0;transform:translateY(9px) scale(.96);animation:wIn .38s var(--ease-out) forwards;animation-delay:var(--d,0ms)}
+@keyframes wIn{to{opacity:1;transform:none}}
+.b,.resume,.ans button,.allbar__i button,.gate__go{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.hero{position:relative}
+.floaty{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floaty i{position:absolute;bottom:-30px;left:calc(var(--n)*9.5% - 4%);width:calc(8px + var(--n)*2px);height:calc(8px + var(--n)*2px);border-radius:50%;opacity:0;animation:floaty calc(9s + var(--n)*.9s) linear calc(var(--n)*-1.3s) infinite}
+.floaty i:nth-child(4n+1){background:rgba(255,213,74,.55)}.floaty i:nth-child(4n+2){background:rgba(224,87,74,.28)}.floaty i:nth-child(4n+3){background:rgba(62,129,144,.28)}.floaty i:nth-child(4n){background:rgba(31,157,107,.28);border-radius:30%}
+@keyframes floaty{0%{opacity:0;transform:translateY(0) rotate(0)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(-430px) translateX(calc(var(--n)*4px - 20px)) rotate(200deg)}}
+.hero__t,.hero__c{position:relative;z-index:1}
+.bar i{position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%);animation:barshine 2.8s var(--ease-io) 1.2s infinite}
+@keyframes barshine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(320%)}}
+.mod{position:relative}
+.les .d i{animation:chk .5s var(--spring) both}
+@keyframes chk{from{transform:scale(.3) rotate(-90deg)}to{transform:none}}
+.les button:hover i{background:var(--yel);transform:rotate(-8deg) scale(1.08);transition:transform .2s var(--spring),background-color .15s linear}
+.tag span{transition:transform .2s var(--spring)}.les button:hover .tag span{transform:translateY(-2px)}
+/* 불빛 반짝이 */
+.beam u{position:absolute;width:14px;height:14px;background:#FFF3B0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:twk 1.8s ease-in-out infinite;z-index:3}
+.beam u:nth-of-type(1){left:-8px;top:-8px;animation-delay:.1s}.beam u:nth-of-type(2){right:-8px;top:18%;animation-delay:.7s;width:11px;height:11px}.beam u:nth-of-type(3){right:12%;bottom:-9px;animation-delay:1.2s;width:12px;height:12px}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.25) rotate(40deg)}70%{opacity:0;transform:scale(.5) rotate(80deg)}}
+.ptn{transform-origin:0 50%;animation:ptn .55s var(--spring) both}
+@keyframes ptn{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}
+.ptn em{display:inline-block;animation:wob 2.4s ease-in-out .8s infinite}
+@keyframes wob{0%,86%,100%{transform:none}90%{transform:rotate(-6deg) scale(1.08)}95%{transform:rotate(5deg)}}
+/* O X, 도장, 다음 */
+.ans button:hover{animation:wob2 .5s ease-in-out}
+@keyframes wob2{30%{transform:translateY(-5px) rotate(-2deg)}60%{transform:translateY(-3px) rotate(2deg)}}
+.end-cut .stamp{position:relative}
+.end-cut .stamp::after,.cert .stamp::after{content:"";position:absolute;inset:-4px;border-radius:26px;border:4px solid var(--yel);opacity:0;animation:ring 1.2s ease-out .55s both}
+.cert .stamp{position:relative}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
+.dlg__s .cut.dr .bub,.dlg__s .cut.dl .bub{will-change:transform}
+.nickrow .pill b{display:inline-block}
+@media (prefers-reduced-motion:reduce){
+  .w,.floaty i,.bar i::after,.les .d i,.beam u,.ptn,.ptn em,.ans button:hover,.end-cut .stamp::after,.cert .stamp::after,.rip{animation:none!important}
+  .w{opacity:1;transform:none}.floaty{display:none}
+}
