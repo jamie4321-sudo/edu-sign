@@ -1,7 +1,8 @@
 (function () {
   "use strict";
   var M = window.MANUAL.mods;
-  var NICK_KEY = "snackManualNick", PRE = "snackManual2:";
+  var CO = window.COURSE || { id: "snackManual", eyebrow: "LINKAGE LAB SNACK CURATION", name: "스낵큐레이션 매뉴얼 교육", garden: false };
+  var NICK_KEY = CO.id + "Nick", PRE = CO.id + "2:";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var nick = "", done = {}, finishedAt = "";
@@ -24,9 +25,9 @@
   function allDone() { return !firstTodo(); }
   function renderHero() {
     var cnt = Object.keys(done).length, nx = firstTodo(), tot = total();
-    var h = '<div class="hero__t"><p class="eyebrow">LINKAGE LAB SNACK CURATION</p>';
+    var h = '<div class="hero__t"><p class="eyebrow">' + esc(CO.eyebrow) + '</p>';
     if (finishedAt) {
-      h += '<h1>이수 완료!<br>' + esc(nick) + '님, 축하해요</h1><p class="hero__s">' + fmt(finishedAt) + '에 스낵큐레이션 매뉴얼 교육을 모두 마쳤어요.</p>'
+      h += '<h1>이수 완료!<br>' + esc(nick) + '님, 축하해요</h1><p class="hero__s">' + fmt(finishedAt) + '에 ' + esc(CO.name) + '을 모두 마쳤어요.</p>'
         + '<div class="nickrow"><span class="pill">이수 완료 ' + tot + ' / ' + tot + ' 수업</span><button type="button" class="resume" id="myBtn">내 교육 페이지 보기</button><button type="button" class="link" id="again">처음부터 다시 보기</button></div>';
     } else {
       h += '<h1>환영해요, ' + esc(nick) + '님!<br>같이 배워 봐요</h1>'
@@ -35,7 +36,7 @@
         + '<div class="nickrow"><span class="pill">내 진도 ' + cnt + ' / ' + tot + ' 수업</span><button type="button" class="resume" id="resume">' + (cnt ? "이어서 배우기" : "첫 수업 시작하기") + '</button><button type="button" class="link" id="myBtn">내 교육 페이지</button></div>';
     }
     h += '<div class="nickrow"><span class="pill">닉네임 <b>' + esc(nick) + '</b></span><button type="button" class="link" id="chNick">닉네임 바꾸기</button></div></div>'
-      + '<div class="hero__c"><img src="img/pepi-cart.png" alt="" class="h1">' + popcorn("h2") + '<img src="img/dudu.png" alt="" class="h3"></div>';
+      + (CO.garden ? '<div class="hero__c"><img src="img/pepi-apron.png" alt="" class="h1"><img src="img/pair-logo.png" alt="" class="h2g"><img src="img/dudu-apron.png" alt="" class="h3"></div>' : '<div class="hero__c"><img src="img/pepi-cart.png" alt="" class="h1">' + popcorn("h2") + '<img src="img/dudu.png" alt="" class="h3"></div>');
     $("hero").innerHTML = h;
     var ab = $("allbar"); ab.hidden = !(allDone() && !finishedAt);
     ab.innerHTML = '<div class="allbar__i ok"><img src="img/pepi.png" alt=""><p>와, 모든 수업을 다 배웠어요! 마지막으로 아래 버튼을 눌러 이수를 완료해요.</p><button type="button" id="finish">모두 완료했어요</button></div>';
@@ -49,7 +50,7 @@
   function renderList() {
     $("cur").innerHTML = M.map(function (mod, mi) {
       var c = modCount(mi), n = mod.lessons.length;
-      return '<section class="mod' + (c === n ? " got" : "") + '" style="--i:' + mi + '"><div class="mod__h"><div class="mod__n">' + (c === n ? "✓" : mi + 1) + '</div><div><h3>' + esc(mod.t) + '</h3><small>' + esc(mod.s) + '</small></div><img class="mod__i' + (mi % 2 ? " flip" : "") + '" src="' + MODIMG[mi] + '" alt=""><span class="mod__c">' + c + " / " + n + '</span></div>'
+      return '<section class="mod' + (c === n ? " got" : "") + '" style="--i:' + mi + '"><div class="mod__h"><div class="mod__n">' + (c === n ? "✓" : mi + 1) + '</div><div><h3>' + esc(mod.t) + '</h3><small>' + esc(mod.s) + '</small></div><img class="mod__i' + (mi % 2 ? " flip" : "") + '" src="' + MODIMG[mi % MODIMG.length] + '" alt=""><span class="mod__c">' + c + " / " + n + '</span></div>'
         + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + c + '"><i style="width:' + Math.round(c / n * 100) + '%"></i></div><div class="les">'
         + mod.lessons.map(function (les, li) {
           var d = done[id(mi, li)];
@@ -66,13 +67,14 @@
   function buildCuts(les) {
     var c = [{ t: "say", who: "D", text: les.d }, { t: "say", who: "P", text: les.p }];
     if (les.v) c.push({ t: "vid", v: les.v });
-    for (var n = les.pg[0]; n <= les.pg[1]; n++) {
+    if (les.q && les.qf) c.push({ t: "quiz", q: les.q });
+    for (var n = les.pg ? les.pg[0] : 1; les.pg && n <= les.pg[1]; n++) {
       var T = (window.PAGES && window.PAGES[n] && window.PAGES[n].t) || [{ b: [0, 0, 1, 1], x: "사진과 설명을 잘 보고 따라 해요." }];
       c.push({ t: "page", n: n, k: -1, T: T });
       for (var k = 0; k < T.length; k++) c.push({ t: "page", n: n, k: k, T: T });
     }
     c.push({ t: "key", text: les.k });
-    if (les.q) c.push({ t: "quiz", q: les.q });
+    if (les.q && !les.qf) c.push({ t: "quiz", q: les.q });
     c.push({ t: "end" });
     return c;
   }
@@ -103,7 +105,7 @@
   }
   function pageSay(c) {
     var nr = (window.NARR && window.NARR[c.n]) || null;
-    if (c.k < 0) { var n = c.T.length; return { s: (nr && nr.o ? nr.o + " " : "") + "중요한 포인트 " + n + "개를 노란 형광펜으로 하나씩 짚어 줄게요. 따라와요!", g: "" }; }
+    if (c.k < 0) { var n = c.T.length; return { s: (nr && nr.o ? nr.o + " " : "") + "중요한 포인트 " + n + "개를 노란 불빛으로 하나씩 짚어 줄게요. 따라와요!", g: "" }; }
     var p = nr && nr.p && nr.p[c.k];
     return { s: (p && p.s) || c.T[c.k].x, g: (p && p.g) || "" };
   }
@@ -214,9 +216,10 @@
   function prev() { if (S && S.i > 0) { S.dir = -1; S.i--; paint(); } }
 
   /* 캐릭터 섞기: 단계와 수업, 컷마다 다른 자세를 골라요 */
-  var MODIMG = ["img/dudu.png", "img/pepi-cart.png", "img/pair-snack.png", "img/pepi-apron.png", "img/pepi.png", "img/dudu-apron.png", "img/dudu.png", "img/pair-snack.png"];
+  var MODIMG = CO.garden ? ["img/dudu-apron.png", "img/pepi-apron.png", "img/dudu.png", "img/pepi.png", "img/pepi-apron.png"] : ["img/dudu.png", "img/pepi-cart.png", "img/pair-snack.png", "img/pepi-apron.png", "img/pepi.png", "img/dudu-apron.png", "img/dudu.png", "img/pair-snack.png"];
   function pick(who, salt) {
     var m = S ? S.m : 0, l = S ? S.l : 0, n = (l + (salt || 0)) % 2;
+    if (CO.garden) { return who === "D" ? { src: n === 0 ? "img/dudu-apron.png" : "img/dudu.png", flip: n === 1 } : { src: n === 0 ? "img/pepi-apron.png" : "img/pepi.png", flip: n === 1 }; }
     if (who === "D") { var apron = m === 3 || m === 5 || m === 6; return { src: apron && n === 0 ? "img/dudu-apron.png" : "img/dudu.png", flip: n === 1 }; }
     var cart = m === 1 || m === 2 || m === 5, ap = m === 3 || m === 6 || m === 7;
     return { src: cart && n === 0 ? "img/pepi-cart.png" : ap && n === 0 ? "img/pepi-apron.png" : "img/pepi.png", flip: n === 1 };
@@ -288,7 +291,7 @@
     });
     var quiz = 0; M.forEach(function (m, mi) { m.lessons.forEach(function (l, li) { if (l.q && done[id(mi, li)]) quiz++; }); });
     var cert = fin
-      ? '<div class="cert"><span class="stamp">✓</span><h3>이수 완료</h3><p><b>' + esc(nick) + '</b>님은<br>스낵큐레이션 매뉴얼 교육 ' + tot + '개 수업을<br><b>' + fmt(finishedAt) + '</b>에 모두 이수했어요.</p><img class="certimg" src="img/pair-logo.png" alt=""></div>'
+      ? '<div class="cert"><span class="stamp">✓</span><h3>이수 완료</h3><p><b>' + esc(nick) + '</b>님은<br>' + esc(CO.name) + ' ' + tot + '개 수업을<br><b>' + fmt(finishedAt) + '</b>에 모두 이수했어요.</p><img class="certimg" src="img/pair-logo.png" alt=""></div>'
       : '<div class="cert no"><h3>아직 배우는 중이에요</h3><p><b>' + esc(nick) + '</b>님은 ' + tot + '개 수업 중 <b>' + cnt + '개</b>를 마쳤어요.<br>' + (cnt === tot ? "첫 화면에서 모두 완료했어요 버튼을 눌러 주세요." : "남은 수업 " + (tot - cnt) + "개, 조금만 더 힘내요!") + '</p><img src="img/dudu.png" alt=""> <img src="img/pepi.png" alt=""></div>';
     $("myBox").innerHTML = '<div class="my__top"><h2 id="myT">내 교육 페이지</h2><button type="button" class="x" data-myclose>닫기</button></div>' + cert
       + '<table class="mytb"><thead><tr><th>단계</th><th>내용</th><th>수업</th><th>상태</th></tr></thead><tbody>' + rows + '</tbody></table>'

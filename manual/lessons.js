@@ -1,6 +1,7 @@
 /* 스낵큐레이션 매뉴얼 교육 - 단계와 수업 데이터
    수업 필드: t 제목, pg 매뉴얼 쪽 [시작, 끝], d 두두 말, p 페피 말, k 핵심 한 줄,
    v 안내 영상 주소(없으면 비움, 'slot' 은 영상 자리만 표시), q 퀴즈 { q 문제, a 보기 두 개, ans 정답 번호(0 또는 1), w 해설 } */
+window.COURSE = { id: "snackManual", eyebrow: "LINKAGE LAB SNACK CURATION", name: "스낵큐레이션 매뉴얼 교육", garden: false };
 window.MANUAL = {
   mods: [
     { id: 0, t: "파트 소개", s: "스낵큐레이션이 하는 일", lessons: [

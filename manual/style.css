@@ -283,3 +283,6 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .key-cut .k em{background-size:100% 100%}.kn{display:none}.cf{display:none}
   .mod,.les button,.resume,.b,.ans button{transition:none}
 }
+
+.key-cut .burst img{height:170px;width:auto;max-width:none}
+.hero__c .h2g{height:150px;margin:0 -10px;width:auto;animation:pop-in .7s var(--spring) .2s both}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두두 페피와 배우는 아쿠아포켓 사용법</title>
+<meta name="description" content="아쿠아포켓 사용법을 두두와 페피가 한 컷 한 컷 쉽게 알려 줘요. 연결의 시작, 링키지랩">
+<meta property="og:type" content="website">
+<meta property="og:title" content="두두 페피와 배우는 아쿠아포켓 사용법">
+<meta property="og:description" content="한 컷씩 넘기며 배워요. 그림, 퀴즈, 이수 확인. 연결의 시작, 링키지랩">
+<meta property="og:image" content="https://linkagelab-edu.pages.dev/aquapocket/img/og.png">
+<link rel="icon" href="img/og.png">
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<header class="hero" id="hero"></header>
+<div class="allbar" id="allbar" hidden></div>
+<main class="cur" id="cur" aria-label="전체 커리큘럼"></main>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate__box" id="gateForm" role="dialog" aria-modal="true" aria-labelledby="gateT" novalidate>
+    <div class="gate__c"><img src="img/dudu.png" alt="두두"><img src="img/pepi.png" alt="페피"></div>
+    <h2 id="gateT">환영해요!</h2>
+    <p class="gate__p">가든팀에 온 걸 축하해요. 두두와 페피가 함께 배울 친구를 기다렸어요. 나를 부를 닉네임을 적어 주세요.</p>
+    <label class="gate__l" for="nick">내 닉네임</label>
+    <input id="nick" name="nick" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: jamie.4321">
+    <p class="gate__e" id="nickErr" role="alert"></p>
+    <button type="submit" class="b go gate__go">시작하기</button>
+  </form>
+</div>
+<div class="my" id="my" hidden>
+  <div class="dlg__bg" data-myclose></div>
+  <div class="my__box" role="dialog" aria-modal="true" aria-labelledby="myT" id="myBox"></div>
+</div>
+<div class="dlg" id="dlg" hidden>
+  <div class="dlg__bg" data-close></div>
+  <div class="dlg__box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+    <div class="dlg__h">
+      <div><span class="chip" id="dlgM"></span><h2 id="dlgT"></h2></div>
+      <div class="dlg__r"><span class="cutn" id="cutN"></span><button type="button" class="x" data-close>닫기</button></div>
+    </div>
+    <div class="dlg__dots" id="dots" aria-hidden="true"></div>
+    <div class="dlg__s" id="stage" aria-live="polite"></div>
+    <div class="dlg__f"><button type="button" id="pv" class="b">이전</button><button type="button" class="say" id="say"><span>소리로 듣기</span></button><button type="button" id="nx" class="b go">다음</button></div>
+  </div>
+</div>
+<script src="lessons.js?v=3"></script>
+<script src="pages.js?v=1"></script>
+<script src="narr.js?v=1"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>
