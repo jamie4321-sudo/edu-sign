@@ -1431,14 +1431,22 @@ html:not([data-theme=light]) .mo-snd{background:#FEE500;color:#0A0A0A}
     return {sec:sec,sel:sel,cur:function(){return cur},n:btns.length};
   });
 
-  // 함께 일하는 방식 영상: 이 장에 들어오면 재생, 벗어나면 멈춤
+  // 함께 일하는 방식 영상: 이 장에 들어오면 소리와 함께 재생, 벗어나면 멈춤
   (function(){
     var v=document.getElementById('moVid'),b=document.getElementById('moSnd');if(!v||!b)return;
-    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, want=true;
     if(reduce){v.controls=true;b.hidden=true;}
+    function label(){b.textContent=v.muted?'소리 켜기':'소리 끄기';b.setAttribute('aria-pressed',v.muted?'false':'true');}
+    function start(){
+      v.muted=!want;
+      var p=v.play();
+      if(p&&p.then){p.then(label).catch(function(){ /* 아직 아무 조작이 없으면 브라우저가 소리를 막음: 무음으로 재생 */
+        v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){});label();});}
+      else label();
+    }
     new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';o.disconnect();}})},{rootMargin:'120% 0px'}).observe(v);
-    if(!reduce)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();})},{threshold:.5}).observe(v);
-    b.addEventListener('click',function(){v.muted=!v.muted;b.textContent=v.muted?'소리 켜기':'소리 끄기';b.setAttribute('aria-pressed',v.muted?'false':'true');if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
+    if(!reduce)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else v.pause();})},{threshold:.5}).observe(v);
+    b.addEventListener('click',function(){want=v.muted;v.muted=!want;label();if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
   })();
 
   // 밝은 화면 / 어두운 화면
